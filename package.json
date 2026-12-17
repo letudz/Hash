@@ -1,0 +1,8 @@
+{
+  "name": "thiep-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Thiệp online có danh sách 'Thiệp trong 24 giờ qua'",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
