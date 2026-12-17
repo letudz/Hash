@@ -9,18 +9,26 @@
     DATA_DIR=./data        thư mục lưu cards.json (khi không dùng Redis)
     UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN   lưu bền bằng Upstash Redis
     CARD_TTL_HOURS=24      thiệp tồn tại bao lâu
-    TRUST_PROXY=1          đặt khi chạy sau nginx/Cloudflare để lấy đúng IP người dùng
+    PW_TRIES=0             số lần nhập sai mật khẩu trước khi tạm khoá 10 phút; 0 = không giới hạn (mặc định)
+    UNLOCK_PW=123456       mật mã mở khoá ô nhập tên/ngày sinh (nên đổi)
+    TRUST_PROXY=1          đặt khi chạy sau nginx/Cloudflare/Render để lấy IP người dùng từ X-Forwarded-For
+    PROXY_HOPS=2           (tuỳ chọn) số proxy nối thêm IP vào X-Forwarded-For; đặt để chống giả mạo IP
 */
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 
 const PORT = +process.env.PORT || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+const PROXY_HOPS = Math.max(0, parseInt(process.env.PROXY_HOPS, 10) || 0);
 const DIR = __dirname;
 const DATA_DIR = process.env.DATA_DIR || path.join(DIR, 'data');
 const DB = path.join(DATA_DIR, 'cards.json');
 const TTL = (+process.env.CARD_TTL_HOURS || 24) * 36e5;
 const MAX_CARDS = 500, MAX_LIST = 50;
+const UNLOCK_PW = process.env.UNLOCK_PW || '123456';
+// Số lần nhập sai mật khẩu (xem thiệp, mở khoá) trước khi tạm khoá 10 phút. 0 = không giới hạn, không khoá (mặc định).
+const PW_TRIES = Math.max(0, parseInt(process.env.PW_TRIES, 10) || 0);
+const sha = x => crypto.createHash('sha256').update(String(x)).digest();
 const OCC = ['xmas', 'bday', 'tet', 'w83', 'p2010', 'g2011', 'val', 'tt'];
 const GEN = ['nu', 'nam', 'kx'], REL = ['bb', 'ng', 'bm', 'tc', 'dn'];
 
@@ -37,7 +45,7 @@ if (useRedis) {
     const r = await fetch(REDIS_URL + '/pipeline', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + REDIS_TOKEN, 'Content-Type': 'application/json' },
-      body: JSON.stringify(cmds)
+      body: JSON.stringify(cmds.map(c => c.map(String)))
     });
     if (!r.ok) throw new Error('redis ' + r.status);
     const out = await r.json();
@@ -91,9 +99,15 @@ const recent = (k, win) => { const n = Date.now(), a = (hits.get(k) || []).filte
 const hit = (k, win) => { recent(k, win).push(Date.now()); };
 setInterval(() => { const n = Date.now(); for (const [k, a] of hits) if (!a.some(t => n - t < 36e5)) hits.delete(k); }, 6e5).unref();
 
-const clientIp = req => TRUST_PROXY
-  ? (String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress)
-  : req.socket.remoteAddress;
+const clientIp = req => {
+  if (!TRUST_PROXY) return req.socket.remoteAddress;
+  const xs = String(req.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!xs.length) return req.socket.remoteAddress;
+  // Proxy của nền tảng nối thêm IP vào cuối, còn phần đầu do người dùng tự gửi nên giả mạo được.
+  // PROXY_HOPS=N: tin N phần tử ngoài cùng bên phải, lấy IP ở vị trí thứ N tính từ phải sang.
+  if (PROXY_HOPS && xs.length >= PROXY_HOPS) return xs[xs.length - PROXY_HOPS];
+  return xs[0];
+};
 
 const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(pw, salt, 32, (e, k) => e ? rej(e) : res(k)));
 const str = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max) : '';
@@ -118,6 +132,16 @@ async function api(req, res, url) {
   const m = req.method, p = url.pathname;
 
   if (p === '/api/health') return send(res, 200, { ok: true });
+
+  // Kiểm tra mật mã mở khoá. Mặc định không giới hạn số lần thử; đặt PW_TRIES=N để tạm khoá khi sai N lần.
+  if (p === '/api/unlock' && m === 'POST') {
+    const key = 'u:' + clientIp(req);
+    if (PW_TRIES && (recent(key, 6e5).length >= PW_TRIES || recent('u:*', 6e5).length >= PW_TRIES * 6)) return send(res, 429, { error: 'tries' });
+    const b = await readBody(req);
+    const pw = typeof b.pw === 'string' ? b.pw.slice(0, 64) : '';
+    if (!crypto.timingSafeEqual(sha(pw), sha(UNLOCK_PW))) { if (PW_TRIES) { hit(key, 6e5); hit('u:*', 6e5); } return send(res, 403, { error: 'bad_pw' }); }
+    return send(res, 200, { ok: true });
+  }
 
   // Danh sách thiệp 24 giờ qua. Thiệp có mật khẩu KHÔNG lộ tên người nhận.
   if (p === '/api/cards' && m === 'GET') {
@@ -147,6 +171,11 @@ async function api(req, res, url) {
       c.s = crypto.randomBytes(16).toString('hex');
       c.h = (await scrypt(b.pw, c.s)).toString('hex');
     }
+    // Thiệp công khai giống hệt một thiệp đang có thì không thêm bản sao
+    if (!c.h) {
+      const same = (await store.list()).find(x => !x.h && x.o === c.o && x.n === c.n && x.d === c.d && x.g === c.g && x.r === c.r && x.p === c.p);
+      if (same) return send(res, 200, { id: same.id, dup: true });
+    }
     hit('c:' + ip, 36e5);
     await store.add(c);
     return send(res, 201, { id: c.id });
@@ -160,10 +189,10 @@ async function api(req, res, url) {
     if (!c) return send(res, 404, { error: 'gone' });
     if (c.h) {
       const key = 'o:' + clientIp(req) + ':' + c.id;
-      if (recent(key, 6e5).length >= 5) return send(res, 429, { error: 'tries' });
+      if (PW_TRIES && recent(key, 6e5).length >= PW_TRIES) return send(res, 429, { error: 'tries' });
       const pw = typeof b.pw === 'string' ? b.pw.slice(0, 64) : '';
       const ok = crypto.timingSafeEqual(await scrypt(pw, c.s), Buffer.from(c.h, 'hex'));
-      if (!ok) { hit(key, 6e5); return send(res, 403, { error: 'bad_pw' }); }
+      if (!ok) { if (PW_TRIES) hit(key, 6e5); return send(res, 403, { error: 'bad_pw' }); }
     }
     return send(res, 200, { card: { o: c.o, n: c.n, d: c.d, g: c.g, r: c.r, p: c.p } });
   }
@@ -182,7 +211,9 @@ function serve(req, res, url) {
   if (!MIME[ext] || path.dirname(f) !== DIR) return nf();
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) return nf();
-    const h = { 'Content-Type': MIME[ext], 'Accept-Ranges': 'bytes', 'Cache-Control': ext === '.mp3' ? 'public, max-age=86400' : 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    const etag = '"' + st.size.toString(36) + '-' + Math.floor(st.mtimeMs).toString(36) + '"';
+    const h = { 'Content-Type': MIME[ext], 'Accept-Ranges': 'bytes', 'ETag': etag, 'Cache-Control': ext === '.mp3' ? 'public, max-age=86400' : 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+    if (req.headers['if-none-match'] === etag && !req.headers.range) { res.writeHead(304, { ETag: etag, 'Cache-Control': h['Cache-Control'] }); return res.end(); }
     const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if (r && (r[1] || r[2])) {
       const s = r[1] ? +r[1] : st.size - +r[2];
@@ -206,5 +237,8 @@ http.createServer((req, res) => {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   try { serve(req, res, url); } catch (e) { res.writeHead(400); res.end(); }
-}).listen(PORT, HOST, () => console.log(`Thiệp online chạy tại http://localhost:${PORT}  (thiệp lưu ${TTL / 36e5} giờ, nơi lưu: ${store.name})`));
+}).listen(PORT, HOST, () => {
+  if (!process.env.UNLOCK_PW) console.log('Lưu ý: đang dùng mật mã mở khoá mặc định, hãy đặt biến UNLOCK_PW.');
+  console.log(`Thiệp online chạy tại http://localhost:${PORT}  (thiệp lưu ${TTL / 36e5} giờ, nơi lưu: ${store.name})`);
+});
 
