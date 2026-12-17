@@ -1758,25 +1758,25 @@ addEventListener('resize',()=>tl&&fit());document.fonts&&document.fonts.load("70
 
 /* ===== TRÌNH PHÁT NHẠC (cuối trang chủ): chọn bài, tự chuyển bài khi hết, tua, âm lượng, ngẫu nhiên, lặp ===== */
 (()=>{
-const MPL=[{t:'Tìm em',a:'VietZ Remix',f:'timem.mp3',d:28.4},{t:'Quá khứ anh chẳng thể nào quên',a:'',f:'quakhu.mp3',d:20.9},{t:'Anh chỉ là người thay thế',a:'',f:'thaythe.mp3',d:27},
-{t:"Bạn tình ơi",a:'',f:'Bantinhoi.mp3',d:24.5},
-{t:"Chắc em đã quên rồi",a:'',f:'Chacemdaquenroi.mp3',d:31.1},
-{t:"Chờ anh về",a:'',f:'Choanhve.mp3',d:24.0},
-{t:"Cô gái vàng - Thích hôn",a:'',f:'Cogaivang-thichhon.mp3',d:24.3},
-{t:"Em của quá khứ",a:'',f:'Emcuaquakhu.mp3',d:23.5},
-{t:"Hẹn hò nhưng không yêu",a:'',f:'Henhonhungkhongyeu.mp3',d:24.3},
-{t:"Hơn cả mây trời",a:'',f:'Honcamaytroi.mp3',d:23.7},
-{t:"Kẻ cắp gặp bà già",a:'',f:'Kecapgapbagia.mp3',d:21.7},
-{t:"Khóc cùng em v2",a:'',f:'Khoccungemv2.mp3',d:38.9},
-{t:"Không cảm xúc",a:'',f:'Khongcamxuc.mp3',d:31.3},
-{t:"Losing Interest",a:'',f:'Losinginterest.mp3',d:31.2},
-{t:"Mix không nhớ tên",a:'',f:'Mixkhongnhoten.mp3',d:37.5},
-{t:"Ngủ ngon nhé vợ tương lai",a:'',f:'Ngungonnhevotuonglai.mp3',d:24.9},
+const MPL=[{t:'Tìm em',a:'VietZ Remix',f:'timem.mp3',d:24.3},{t:'Quá khứ anh chẳng thể nào quên',a:'',f:'quakhu.mp3',d:18.7},{t:'Anh chỉ là người thay thế',a:'',f:'thaythe.mp3',d:22.9},
+{t:"Bạn tình ơi",a:'',f:'Bantinhoi.mp3',d:20.2},
+{t:"Chắc em đã quên rồi",a:'',f:'Chacemdaquenroi.mp3',d:27.0},
+{t:"Chờ anh về",a:'',f:'Choanhve.mp3',d:19.9},
+{t:"Cô gái vàng - Thích hôn",a:'',f:'Cogaivang-thichhon.mp3',d:20.3},
+{t:"Em của quá khứ",a:'',f:'Emcuaquakhu.mp3',d:19.4},
+{t:"Hẹn hò nhưng không yêu",a:'',f:'Henhonhungkhongyeu.mp3',d:20.3},
+{t:"Hơn cả mây trời",a:'',f:'Honcamaytroi.mp3',d:19.6},
+{t:"Kẻ cắp gặp bà già",a:'',f:'Kecapgapbagia.mp3',d:19.5},
+{t:"Khóc cùng em v2",a:'',f:'Khoccungemv2.mp3',d:34.8},
+{t:"Không cảm xúc",a:'',f:'Khongcamxuc.mp3',d:27.1},
+{t:"Losing Interest",a:'',f:'Losinginterest.mp3',d:27.2},
+{t:"Mix không nhớ tên",a:'',f:'Mixkhongnhoten.mp3',d:33.4},
+{t:"Ngủ ngon nhé vợ tương lai",a:'',f:'Ngungonnhevotuonglai.mp3',d:20.8},
 {t:"Phía sau em",a:'',f:'Phiasauem.mp3',d:30.2},
-{t:"Thời gian sẽ trả lời",a:'',f:'Thoigiansetraloi.mp3',d:31.6},
-{t:"Thương người không thương",a:'',f:'Thuongnguoikhongthuong.mp3',d:24.8},
-{t:"Trương Đình Hoàng",a:'',f:'TruongDinhHoang.mp3',d:31.2},
-{t:"Vừa hận vừa yêu",a:'',f:'Vuahanvuayeu.mp3',d:34.1}];
+{t:"Thời gian sẽ trả lời",a:'',f:'Thoigiansetraloi.mp3',d:27.6},
+{t:"Thương người không thương",a:'',f:'Thuongnguoikhongthuong.mp3',d:20.7},
+{t:"Trương Đình Hoàng",a:'',f:'TruongDinhHoang.mp3',d:27.1},
+{t:"Vừa hận vừa yêu",a:'',f:'Vuahanvuayeu.mp3',d:30.0}];
 const root=$('#mp'),A=new Audio(),mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const I={play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'};
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
