@@ -9,6 +9,7 @@
     DATA_DIR=./data        thư mục lưu cards.json (khi không dùng Redis)
     UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN   lưu bền bằng Upstash Redis
     CARD_TTL_HOURS=24      thiệp tồn tại bao lâu
+    DAILY_LIMIT=4          số thiệp tối đa mỗi người (theo IP) được đăng trong 24 giờ; 0 = không giới hạn
     PW_TRIES=0             số lần nhập sai mật khẩu trước khi tạm khoá 10 phút; 0 = không giới hạn (mặc định)
     UNLOCK_PW=123456       mật mã mở khoá ô nhập tên/ngày sinh (nên đổi)
     TRUST_PROXY=1          đặt khi chạy sau nginx/Cloudflare/Render để lấy IP người dùng từ X-Forwarded-For
@@ -25,12 +26,18 @@ const DATA_DIR = process.env.DATA_DIR || path.join(DIR, 'data');
 const DB = path.join(DATA_DIR, 'cards.json');
 const TTL = (+process.env.CARD_TTL_HOURS || 24) * 36e5;
 const MAX_CARDS = 500, MAX_LIST = 50;
+// Mỗi người (theo IP) chỉ được đăng DAILY_LIMIT thiệp trong 24 giờ gần nhất (mặc định 4; 0 = không giới hạn).
+// Nhiều người dùng chung một mạng wifi (lớp học, cơ quan) sẽ dùng chung hạn mức này, cần thì tăng lên, ví dụ DAILY_LIMIT=40.
+const _dl = parseInt(process.env.DAILY_LIMIT, 10);
+const DAILY = Number.isFinite(_dl) && _dl >= 0 ? _dl : 4;
+const WINDOW = 24 * 36e5;
+const qkey = ip => crypto.createHash('sha256').update('thiep:' + ip).digest('hex').slice(0, 24); // không lưu IP thô
 const UNLOCK_PW = process.env.UNLOCK_PW || '123456';
 // Số lần nhập sai mật khẩu (xem thiệp, mở khoá) trước khi tạm khoá 10 phút. 0 = không giới hạn, không khoá (mặc định).
 const PW_TRIES = Math.max(0, parseInt(process.env.PW_TRIES, 10) || 0);
 const sha = x => crypto.createHash('sha256').update(String(x)).digest();
 const OCC = ['xmas', 'bday', 'tet', 'w83', 'p2010', 'g2011', 'val', 'tt'];
-const GEN = ['nu', 'nam', 'kx'], REL = ['bb', 'ng', 'bm', 'tc', 'dn'];
+const GEN = ['nu', 'nam', 'kx'], REL = ['bb', 'ng', 'bm', 'tc', 'dn', 'nc', 'bt', 'ch', 'me', 'anh', 'chi', 'em', 'gd', 'hx'];
 
 
 /* ---- Lưu trữ: Upstash Redis (bền, miễn phí) nếu có biến môi trường, không thì dùng tệp JSON ---- */
@@ -72,7 +79,22 @@ if (useRedis) {
     async get(id) {
       const [v] = await pipe([['GET', 'card:' + id]]);
       return v ? JSON.parse(v) : null;
-    }
+    },
+    // Giữ chỗ 1 lượt đăng trong 24 giờ. Thêm trước rồi đếm, nếu vượt hạn mức thì trả lại (lỗi thì chặn, không bao giờ lỡ cho qua).
+    async take(k) {
+      const key = 'lim:' + k, n = Date.now(), tok = n + ':' + crypto.randomBytes(4).toString('hex');
+      const r = await pipe([
+        ['ZREMRANGEBYSCORE', key, '-inf', n - WINDOW],
+        ['ZADD', key, n, tok],
+        ['EXPIRE', key, Math.ceil(WINDOW / 1000) + 60],
+        ['ZCARD', key],
+        ['ZRANGE', key, 0, 0, 'WITHSCORES']
+      ]);
+      const cnt = +r[3], old = +((r[4] || [])[1] || n);
+      if (cnt > DAILY) { await pipe([['ZREM', key, tok]]); return { ok: false, retry: Math.max(60000, old + WINDOW - n) }; }
+      return { ok: true, left: DAILY - cnt, tok };
+    },
+    async refund(k, tok) { await pipe([['ZREM', 'lim:' + k, tok]]); }
   };
 } else {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -81,6 +103,12 @@ if (useRedis) {
   const save = () => { const tmp = DB + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(cards)); fs.renameSync(tmp, DB); };
   const purge = () => { const n = Date.now(), b = cards.length; cards = cards.filter(c => n - c.t < TTL); if (cards.length !== b) save(); };
   setInterval(purge, 6e5).unref();
+  const LIM = path.join(DATA_DIR, 'limits.json');
+  let lims = {};
+  try { lims = JSON.parse(fs.readFileSync(LIM, 'utf8')) || {}; } catch (e) { lims = {}; }
+  const saveLims = () => { try { const tmp = LIM + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(lims)); fs.renameSync(tmp, LIM); } catch (e) {} };
+  const pruneLims = () => { const n = Date.now(); for (const k of Object.keys(lims)) { lims[k] = lims[k].filter(t => n - t < WINDOW); if (!lims[k].length) delete lims[k]; } };
+  setInterval(() => { pruneLims(); saveLims(); }, 6e5).unref();
   store = {
     name: 'tệp ' + DB,
     async add(c) {
@@ -89,7 +117,14 @@ if (useRedis) {
       cards.push(c); save();
     },
     async list() { purge(); return cards.slice().sort((a, b) => b.t - a.t).slice(0, MAX_LIST); },
-    async get(id) { const c = cards.find(x => x.id === id); return c && Date.now() - c.t < TTL ? c : null; }
+    async get(id) { const c = cards.find(x => x.id === id); return c && Date.now() - c.t < TTL ? c : null; },
+    async take(k) {
+      const n = Date.now(), a = (lims[k] || []).filter(t => n - t < WINDOW);
+      if (a.length >= DAILY) { lims[k] = a; return { ok: false, retry: Math.max(60000, a[0] + WINDOW - n) }; }
+      a.push(n); lims[k] = a; saveLims();
+      return { ok: true, left: DAILY - a.length, tok: n };
+    },
+    async refund(k, tok) { const a = lims[k] || []; const i = a.indexOf(tok); if (i >= 0) { a.splice(i, 1); if (!a.length) delete lims[k]; saveLims(); } }
   };
 }
 
@@ -150,10 +185,8 @@ async function api(req, res, url) {
     return send(res, 200, { now: Date.now(), cards: list });
   }
 
-  // Đăng thiệp (mật khẩu không bắt buộc)
+  // Đăng thiệp (mật khẩu không bắt buộc). Thiệp trùng nội dung hoặc trùng tên vẫn được đăng.
   if (p === '/api/cards' && m === 'POST') {
-    const ip = clientIp(req);
-    if (recent('c:' + ip, 36e5).length >= 10) return send(res, 429, { error: 'rate' });
     const b = await readBody(req);
     if (!OCC.includes(b.o)) return send(res, 400, { error: 'occ' });
     const c = {
@@ -164,6 +197,10 @@ async function api(req, res, url) {
       g: GEN.includes(b.g) ? b.g : 'kx',
       r: REL.includes(b.r) ? b.r : 'bb',
       p: str(b.p, 100),
+      q: /^\d{4}-\d{2}-\d{2}$/.test(String(b.q)) ? String(b.q) : '', // ngày quen nhau (không bắt buộc)
+      k: str(b.k, 80), // một kỷ niệm khó quên (không bắt buộc)
+      m: b.m === 'ht' || b.m === 'tn' ? b.m : '', // ht = hồi tưởng, tn = tri ân
+      v: /^\d{4}-\d{2}-\d{2}$/.test(String(b.v)) ? String(b.v) : '', // lần cuối gặp nhau (hồi tưởng)
       t: Date.now()
     };
     if (b.pw !== undefined && b.pw !== '') {
@@ -171,14 +208,15 @@ async function api(req, res, url) {
       c.s = crypto.randomBytes(16).toString('hex');
       c.h = (await scrypt(b.pw, c.s)).toString('hex');
     }
-    // Thiệp công khai giống hệt một thiệp đang có thì không thêm bản sao
-    if (!c.h) {
-      const same = (await store.list()).find(x => !x.h && x.o === c.o && x.n === c.n && x.d === c.d && x.g === c.g && x.r === c.r && x.p === c.p);
-      if (same) return send(res, 200, { id: same.id, dup: true });
+    // Cho phép nhiều người đăng thiệp giống nhau (kể cả thiệp mẫu hoặc trùng tên): mỗi lần đăng là một thiệp riêng với id riêng.
+    // Hạn mức đăng: DAILY thiệp / 24 giờ cho mỗi IP (kiểm tra sau khi thiệp hợp lệ nên thiệp lỗi không tốn lượt)
+    let q = null;
+    if (DAILY) {
+      q = await store.take(qkey(clientIp(req)));
+      if (!q.ok) return send(res, 429, { error: 'daily', limit: DAILY, retry: q.retry });
     }
-    hit('c:' + ip, 36e5);
-    await store.add(c);
-    return send(res, 201, { id: c.id });
+    try { await store.add(c); } catch (e) { if (q) await store.refund(qkey(clientIp(req)), q.tok).catch(() => {}); throw e; }
+    return send(res, 201, { id: c.id, limit: DAILY || null, left: q ? q.left : null });
   }
 
   // Mở một thiệp (kiểm tra mật khẩu nếu có)
@@ -194,7 +232,7 @@ async function api(req, res, url) {
       const ok = crypto.timingSafeEqual(await scrypt(pw, c.s), Buffer.from(c.h, 'hex'));
       if (!ok) { if (PW_TRIES) hit(key, 6e5); return send(res, 403, { error: 'bad_pw' }); }
     }
-    return send(res, 200, { card: { o: c.o, n: c.n, d: c.d, g: c.g, r: c.r, p: c.p } });
+    return send(res, 200, { card: { o: c.o, n: c.n, d: c.d, g: c.g, r: c.r, p: c.p, q: c.q || '', k: c.k || '', m: c.m || '', v: c.v || '' } });
   }
 
   send(res, 404, { error: 'not_found' });
