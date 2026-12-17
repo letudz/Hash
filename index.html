@@ -161,6 +161,72 @@ textarea{flex:1;background:#1c1c26;color:#eee;border:1px solid #444;border-radiu
 .pwr em{flex:0 0 100%;font-style:normal;font-size:2.8cqw;font-weight:600}
 .rce{opacity:.7;padding:1.5cqw 0}
 #pubgo{margin-top:1cqw;font:700 4cqw 'Be Vietnam Pro',sans-serif;padding:3cqw;border-radius:2cqw;background:var(--c);color:var(--onc)}#pubgo:disabled{opacity:.55}
+/* ===== hỏi đăng thiệp sau lời chúc cuối ===== */
+#pq{position:absolute;inset:0;z-index:7;display:none;align-items:flex-end;justify-content:center;padding:0 7cqw 3cqw;pointer-events:none;--pa:#d6453a;--pt:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+#pq.show{display:flex}
+#pq[data-st=pw]{align-items:center;padding-bottom:0;background:#000a;pointer-events:auto}
+.clean #pq{display:none!important}
+.pqc{width:100%;pointer-events:auto;padding:2.8cqw 3cqw 3cqw;border-radius:4cqw;background:#140a1ee8;color:#fff;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2cqw 6cqw #0009;text-align:center;animation:pqin .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pqin{from{opacity:0;transform:translateY(5cqw) scale(.96)}}
+#pqt{font:700 3.5cqw/1.3 'Be Vietnam Pro',sans-serif;text-wrap:balance}
+#pqs{display:none;font-size:2.9cqw;line-height:1.4;opacity:.8;margin-top:1.2cqw}
+.pqa,.pqb2{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw;margin-top:2.2cqw}
+.pqc button{font:700 3.2cqw/1.2 'Be Vietnam Pro',sans-serif;min-height:9cqw;padding:1.8cqw 1.4cqw;border-radius:2.4cqw;background:var(--pa);color:var(--pt);box-shadow:.7cqw .7cqw 0 #ffffff33}
+.pqc button:active{transform:translate(.3cqw,.3cqw)}
+.pqc .pqg{background:transparent;color:#fff;box-shadow:none;border:1.5px solid #ffffff66;font-weight:600}
+#pqno{grid-column:1/-1;min-height:7.4cqw;padding:1.2cqw}
+.pqp{display:none;margin-top:2.2cqw}
+.pqw{position:relative}
+#pqin{width:100%;font:600 max(16px,4cqw) 'Be Vietnam Pro',sans-serif;padding:2cqw 14cqw 2cqw 3cqw;border:2px solid #ffffff66;border-radius:2.4cqw;background:#ffffff14;color:#fff;outline:0}
+#pqin:focus{border-color:var(--pa)}#pqin::placeholder{color:#fff;opacity:.45;font-weight:500}
+#pqeye{position:absolute;right:.8cqw;top:50%;transform:translateY(-50%);min-height:7cqw;padding:1cqw 2.4cqw;background:transparent;color:#fff;box-shadow:none;font-weight:600;opacity:.85}
+#pqe{font-size:2.9cqw;line-height:1.35;color:#ffb3b3;margin-top:1.6cqw}#pqe:empty{display:none}
+#pq:not([data-st=ask]) .pqa{display:none}
+#pq.show~#toast{bottom:41cqw}
+#pq[data-st=pw] .pqp{display:block}#pq[data-st=pw] #pqs{display:block}
+#pq[data-st=ok] #pqt{color:#b9f6ca}#pq[data-st=full] #pqt{color:#ffb3b3}#pq[data-st=ok] #pqe,#pq[data-st=full] #pqe{color:#fff;opacity:.85}
+#pq.wait button{opacity:.55;pointer-events:none}
+[data-occ=bday] #pq{--pa:#e0307f}[data-occ=tet] #pq{--pa:#d4351c}[data-occ=w83] #pq{--pa:#d6336c}[data-occ=p2010] #pq{--pa:#d9480f}[data-occ=g2011] #pq{--pa:#2e7d32}[data-occ=val] #pq{--pa:#e0204a}[data-occ=tt] #pq{--pa:#e0a000;--pt:#2a1a00}
+@media(prefers-reduced-motion:reduce){.pqc{animation:none}}
+
+/* ===== trình phát nhạc ở cuối trang chủ ===== */
+#mp{border:1.5px solid currentColor;border-radius:3cqw;background:color-mix(in srgb,var(--c) 12%,transparent);overflow:hidden;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.mph{display:flex;align-items:center;gap:1.6cqw;padding:1.4cqw 2.2cqw 1.4cqw 1.8cqw}
+#mp button{background:transparent;color:inherit;border:0;border-radius:50%;padding:0;font:inherit;cursor:pointer}
+#mp #mpt{flex:1;min-width:0;display:flex;align-items:center;gap:2.6cqw;padding:1cqw 0;text-align:left;border-radius:2cqw!important}
+.mpi{flex:none;width:9.5cqw;height:9.5cqw;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--onc);box-shadow:.7cqw .7cqw 0 var(--ink)}
+.mpi svg{width:4.8cqw;height:4.8cqw;fill:currentColor}
+#mpt>span:nth-child(2){flex:1;min-width:0;line-height:1.25}
+#mpn{display:block;font-size:3.5cqw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpa{display:block;font-size:2.8cqw;opacity:.78}
+.mpc{flex:none;width:4cqw;height:4cqw;transition:transform .25s}.mpc svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#mp.open .mpc{transform:rotate(180deg)}
+.mpk{flex:none;width:9.5cqw;height:9.5cqw;min-width:34px;min-height:34px;display:grid;place-items:center;transition:background .15s,color .15s}
+.mpk svg{width:5cqw;height:5cqw;min-width:18px;min-height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mpk.f svg,#mpq svg{fill:currentColor;stroke:none}
+#mp #mpq{width:9.5cqw;height:9.5cqw;min-width:34px;min-height:34px;display:grid;place-items:center;border:1.5px solid currentColor!important;border-radius:50%}
+#mpq svg{width:4.4cqw;height:4.4cqw;min-width:16px;min-height:16px}
+.mpk.on{background:var(--c)!important;color:var(--onc)!important}
+.mpk:active,#mpq:active{transform:scale(.92)}
+.mpb{padding:0 3cqw 3cqw;display:flex;flex-direction:column;gap:2cqw}.mpb[hidden]{display:none}
+.mpsk{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2cqw;font-size:2.9cqw;font-variant-numeric:tabular-nums}
+#mp input[type=range]{width:100%;min-width:0;height:6cqw;min-height:24px;margin:0;accent-color:var(--c);background:transparent;cursor:pointer}
+.mpr{display:flex;justify-content:space-between;align-items:center}
+#mp #mppl{width:12.5cqw;height:12.5cqw;min-width:44px;min-height:44px;background:var(--c);color:var(--onc);box-shadow:.7cqw .7cqw 0 var(--ink)}
+#mppl svg{width:6cqw;height:6cqw;fill:currentColor;stroke:none}
+.mpv{display:flex;align-items:center;gap:2cqw}
+#mprp .one{display:none;position:absolute;right:1.4cqw;bottom:.8cqw}#mprp{position:relative}#mprp[data-m="2"] .one{display:block}
+.mpl{list-style:none;padding:0;margin:.6cqw 0 0;display:flex;flex-direction:column}
+#mp .mpl button{display:flex;width:100%;align-items:center;gap:2.4cqw;text-align:left;padding:2.2cqw 1.6cqw;border-radius:2cqw;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)!important;font-size:3.3cqw;font-weight:600;line-height:1.3}
+#mp .mpl li:first-child button{border-top-color:transparent!important}
+#mp .mpl button.on{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.mpl .no{flex:none;width:5cqw;text-align:center;font-weight:700;opacity:.8}
+.mpl .tt{flex:1;min-width:0}.mpl .tt small{display:block;font-weight:400;font-size:2.7cqw;opacity:.75}
+.mpl .du{flex:none;font-size:2.8cqw;opacity:.75;font-variant-numeric:tabular-nums}
+.mpl .eq{display:none;gap:.5cqw;align-items:flex-end;height:3.4cqw}.mpl .eq i{width:.7cqw;background:currentColor;border-radius:1px;animation:eq .8s ease-in-out infinite}.mpl .eq i:nth-child(2){animation-delay:.25s}.mpl .eq i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+#mp.play .mpl button.on .no{display:none}#mp.play .mpl button.on .eq{display:flex}
+@media(prefers-reduced-motion:reduce){.mpl .eq i{animation:none;height:70%}}
 </style>
 </head>
 <body>
@@ -182,11 +248,12 @@ textarea{flex:1;background:#1c1c26;color:#eee;border:1px solid #444;border-radiu
 <label class="fld">Tên người nhận<input id="nm" maxlength="24" placeholder="Ví dụ: Ngọc Khánh" autocomplete="off"></label>
 <div class="fld"><span>Giới tính, để chọn lời chúc phù hợp</span><div class="seg"><button class="gd" data-g="nu">Nữ</button><button class="gd" data-g="nam">Nam</button><button class="gd on" data-g="kx">Không nêu</button></div></div>
 <label class="fld" id="bdw">Ngày sinh<input id="bd" type="date"></label>
-<details class="more"><summary>Tuỳ chỉnh thêm</summary><label class="fld">Người nhận là<select id="rl"><option value="bb">Bạn bè</option><option value="ng">Người yêu</option><option value="bm">Bố mẹ</option><option value="tc">Thầy cô</option><option value="dn">Đồng nghiệp</option></select></label><label class="fld">Lời nhắn riêng (không bắt buộc)<input id="pm" maxlength="100" placeholder="Ví dụ: Cảm ơn vì tất cả" autocomplete="off"></label></details>
+<details class="more"><summary>Tuỳ chỉnh thêm</summary><label class="fld">Gửi cho (mục tiêu)<select id="rl"><option value="bb">Bạn bè</option><option value="bt">Bản thân</option><option value="ng">Người yêu</option><option value="nc">Người xưa cũ</option><option value="ch">Cha</option><option value="me">Mẹ</option><option value="bm">Bố mẹ</option><option value="anh">Anh</option><option value="chi">Chị</option><option value="em">Em</option><option value="gd">Gia đình</option><option value="hx">Hàng xóm</option><option value="tc">Thầy cô</option><option value="dn">Đồng nghiệp</option></select></label><label class="fld">Lời nhắn riêng (không bắt buộc)<input id="pm" maxlength="100" placeholder="Ví dụ: Cảm ơn vì tất cả" autocomplete="off"></label></details><details class="more" id="mem"><summary>Hồi tưởng &amp; tri ân</summary><div class="fld"><span>Thêm đoạn nào vào lời chúc?</span><div class="seg"><button type="button" class="mmb on" data-m="">Không</button><button type="button" class="mmb" data-m="ht">Hồi tưởng</button><button type="button" class="mmb" data-m="tn">Tri ân</button></div><span id="mmh" style="font-weight:400;opacity:.75;font-size:2.9cqw;line-height:1.4"></span></div><input id="mmv" type="hidden" value=""><label class="fld">Quen nhau / bắt đầu từ ngày (không bắt buộc)<input id="mdt" type="date"></label><label class="fld" id="mlw" style="display:none">Lần cuối gặp nhau (không bắt buộc)<input id="mls" type="date"></label><label class="fld">Một kỷ niệm khó quên (không bắt buộc)<input id="mtx" maxlength="80" placeholder="Ví dụ: buổi chiều mưa trú chung mái hiên" autocomplete="off"></label></details>
 <div class="fld" id="pubfld" style="display:none"><span>Đăng vào “Thiệp trong 24 giờ qua”</span><select id="pubm"><option value="pub">Công khai, ai cũng xem được</option><option value="pw">Đặt mật khẩu để xem</option><option value="no">Không đăng</option></select><input id="pubpw" type="password" maxlength="32" placeholder="Mật khẩu xem thiệp (4 ký tự trở lên)" autocomplete="new-password" style="display:none"><button id="pubgo">Đăng thiệp</button></div><button id="go">Mở thiệp</button><button id="mk" class="alt">Lấy link gửi người nhận</button><div id="lk" class="lk"><input id="lnk" readonly aria-label="Link thiệp"><div><button id="cp">Sao chép</button><button id="sh">Chia sẻ</button><button id="qrb">Mã QR</button><button id="qd" style="display:none">Tải QR</button></div><img id="qi" alt="Mã QR của link" style="display:none"></div>
-<details id="rc" class="more" style="display:none"><summary>Thiệp trong 24 giờ qua (<span id="rcn">0</span>)</summary><div id="rcl"></div></details></div>
+<details id="rc" class="more" style="display:none"><summary>Thiệp trong 24 giờ qua (<span id="rcn">0</span>)</summary><div id="rcl"></div></details><section id="mp" aria-label="Trình phát nhạc"><div class="mph"><button type="button" id="mpt" aria-expanded="false" aria-controls="mpb"><span class="mpi"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span><b id="mpn">Nghe nhạc</b><small id="mpa">Bấm để chọn bài</small></span><span class="mpc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><button type="button" id="mpq" aria-label="Phát"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div><div class="mpb" id="mpb" hidden><div class="mpsk"><span id="mpcur">0:00</span><input type="range" id="mps" min="0" max="1000" value="0" step="1" aria-label="Tua bài hát"><span id="mpdur">0:00</span></div><div class="mpr"><button type="button" class="mpk" id="mpsh" aria-label="Phát ngẫu nhiên" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button><button type="button" class="mpk f" id="mppv" aria-label="Bài trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button type="button" class="mpk" id="mppl" aria-label="Phát"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button type="button" class="mpk f" id="mpnx" aria-label="Bài kế tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button type="button" class="mpk" id="mprp" data-m="1" aria-label="Lặp lại: cả danh sách"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg><b class="one" style="font-size:2.4cqw;line-height:1">1</b></button></div><div class="mpv"><button type="button" class="mpk" id="mpmu" aria-label="Tắt tiếng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button><input type="range" id="mpvo" min="0" max="100" value="80" step="1" aria-label="Âm lượng"></div><ol class="mpl" id="mpl"></ol></div></section></div>
 <button id="mnu" aria-label="Menu và hướng dẫn"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div id="hint" role="button" tabindex="0">Bấm vào để xem hướng dẫn</div>
+<div id="pq" role="dialog" aria-label="Đăng thiệp trong 24 giờ" data-st="ask"><div class="pqc"><p id="pqt">Bạn có muốn đăng thiệp này trong vòng 24 giờ không?</p><p id="pqs">Chỉ người có mật khẩu mới mở được thiệp này từ danh sách. Thiệp tự xoá sau 24 giờ.</p><div class="pqa"><button id="pqpw">Có, có mật khẩu</button><button id="pqpub">Có, không mật khẩu</button><button id="pqno" class="pqg">Từ chối</button></div><div class="pqp"><div class="pqw"><input id="pqin" type="password" maxlength="32" placeholder="Mật khẩu xem thiệp (4–32 ký tự)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Mật khẩu xem thiệp"><button id="pqeye" type="button" aria-pressed="false">Hiện</button></div><div class="pqb2"><button id="pqok">Đăng thiệp</button><button id="pqbk" class="pqg">Quay lại</button></div></div><p id="pqe" role="status" aria-live="polite"></p></div></div>
 <div id="toast"></div>
 <div id="ul" aria-hidden="true"><div class="ulc" role="dialog" aria-label="Mở khoá"><div id="ulm"></div><h3 id="ulh"></h3><p id="uls"></p><input id="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••" aria-label="Mật mã"><div class="ulb"><button id="ulok">Mở khoá</button><button id="ulno" class="ghost">Để sau</button></div><div id="ulfx"></div></div></div>
 <div id="help"><div class="hh"><h2>Hướng dẫn</h2><button id="hx" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="hl"></div></div>
@@ -196,7 +263,7 @@ textarea{flex:1;background:#1c1c26;color:#eee;border:1px solid #444;border-radiu
 const $=s=>document.querySelector(s),stage=$('#stage'),code=$('#code'),aud=$('#au'),vid=$('#v');
 const NAMES="matTich phaiHoa soiThay doanNguoi anhNutAi thayMo haiBonLoi dongBo khongMon hauTrai tieuTan noiNho chamDay traoTay nhoThuong vaoMo laiGan dungLai buocTiep giuLay xoaNhoa chayVe guiTin moCua".split(' ');
 const C={f:'#ffaa5a',p:'#bebebe',s:'#78beff'};
-let O={occ:'xmas',n:'bạn',h:false,d:'',g:'kx',rl:'bb',pm:''},NA=11,NS=.06;
+let O={occ:'xmas',n:'bạn',h:false,d:'',g:'kx',rl:'bb',pm:'',q:'',k:'',m:'',v:''},NA=11,NS=.06;
 const TS=[1.4,2.1,4.1,5.7,7.7,8.6,11,13,14.5,16,17.7,18.7,20.3,22.2,24,25.7,28.2,29.5];
 const LY={
 xmas:'Giáng sinh đến rồi|Tuyết rơi nhẹ ngoài hiên|Lò sưởi ấm áp, đèn sáng lung linh|Gửi {n} lời chúc bình yên|Mong {n} {w1}|Và hạnh phúc ở bên|Mỗi ngày đều rộn ràng như đêm Noel|Ngôi sao dẫn lối về nhà|Tiếng chuông ngân xa|Chạm vào niềm hy vọng|Có bạn bè bên cạnh|Không còn lạnh giá|Cùng nhau đón mùa yêu thương|Hộp quà nhỏ xinh đã sẵn sàng|Gửi theo cả trái tim|Chúc {n} {w2}|Giáng sinh vui vẻ|Năm mới bình an'.split('|'),
@@ -205,7 +272,7 @@ tet:'Xuân đến rồi|Hoa mai vàng nở rộ trước hiên|Đào hồng th�
 const OC={xmas:{tab:'noel_lyrics.py',mp3:'giangsinh.mp3',h:'merry christmas',na:11},bday:{tab:'birthday_lyrics.py',mp3:'sinhnhat.mp3',h:'happy birthday',na:9.5},tet:{tab:'tet_lyrics.py',mp3:'tet.mp3',h:'chúc mừng năm mới',na:9.5}};
 const mm=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(2).padStart(5,'0');
 const GW={nu:['luôn xinh tươi, rạng rỡ','được yêu thương thật nhiều'],nam:['luôn mạnh khỏe, vững vàng','gặt hái thật nhiều thành công'],kx:['luôn mạnh khỏe, vui tươi','bình an và hạnh phúc']};
-const mkLrc=()=>TS.map((t,i)=>`[${mm(t)}] ${LY[O.occ][i].replace(/\{n\}/g,()=>addr()).replace(/\{w1\}/g,()=>GW[O.g][0]).replace(/\{w2\}/g,()=>GW[O.g][1])}`).join('\n');
+const mkLrc=()=>TS.map((t,i)=>`[${mm(t)}] ${LY[O.occ][i].replace(/\{n\}/g,()=>addr()).replace(/\{w1\}/g,()=>GW[eg()][0]).replace(/\{w2\}/g,()=>GW[eg()][1])}`).join('\n');
 function bdLine(){if(!O.d)return'';const b=new Date(O.d+'T00:00:00');if(isNaN(b))return'';const t=new Date(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());let nx=new Date(T.getFullYear(),b.getMonth(),b.getDate());if(nx<T)nx.setFullYear(T.getFullYear()+1);const days=Math.round((nx-T)/864e5),age=nx.getFullYear()-b.getFullYear(),dd=b.toLocaleDateString('vi-VN');return days?`Còn ${days} ngày nữa là sinh nhật tuổi ${age} (sinh ngày ${dd}), mình chúc sớm nhé!`:`Hôm nay là sinh nhật tuổi ${age} của bạn (sinh ngày ${dd})!`}
 const QRM=(()=>{const D={'QR8bitByte':function(module,exports,require){var QRMode = require('./QRMode');
 
@@ -1451,14 +1518,32 @@ p2010:{nu:'Chúc {n} luôn xinh tươi, hạnh phúc và thành công trên mọ
 g2011:{kx:'Chúc {n} luôn mạnh khỏe, hạnh phúc và mãi là người truyền cảm hứng cho bao thế hệ học trò.'},
 val:{nu:'Mong {n} luôn xinh đẹp, hạnh phúc và được yêu thương thật nhiều.',nam:'Mong {n} luôn mạnh mẽ, bình yên và được yêu thương thật nhiều.',kx:'Mong {n} luôn bình yên và được yêu thương thật nhiều.'},
 tt:{kx:'Chúc {n} một đêm rằm thật vui, bên mâm cỗ, đèn lồng và những người thương yêu.'}};
-const gs=n=>(GS[O.occ][O.g]||GS[O.occ].kx).replace(/\{n\}/g,()=>n);
+const gs=n=>(GS[O.occ][eg()]||GS[O.occ].kx).replace(/\{n\}/g,()=>n);
 const CL={xmas:'GIÁNG SINH VUI VẺ!',bday:'HAPPY BIRTHDAY!',tet:'CHÚC MỪNG NĂM MỚI!',w83:'CHÚC MỪNG 8/3!',p2010:'CHÚC MỪNG 20/10!',g2011:'CHÚC MỪNG 20/11!',val:'HAPPY VALENTINE!',tt:'VUI TẾT TRUNG THU!'};
 const TT={bm:{nu:'mẹ',nam:'bố',kx:'bố mẹ'},tc:{nu:'cô',nam:'thầy',kx:'thầy cô'},dn:{nu:'chị',nam:'anh',kx:'anh chị'}};
-const REL={bb:{me:'mình',x:()=>'Cảm ơn bạn đã luôn ở bên mình.'},ng:{me:'mình',x:()=>'Cảm ơn người đã luôn ở bên, mình thương lắm.'},bm:{me:'con',x:t=>`Con luôn biết ơn và thương ${t} thật nhiều.`},tc:{me:'em',x:t=>`Em luôn biết ơn ${t} đã dạy dỗ em.`},dn:{me:'em',x:t=>`Cảm ơn ${t} đã luôn giúp đỡ em.`}};
-const addr=(rl=O.rl,g=O.g,nm=O.h?O.n:'')=>rl=='bb'?(nm||'bạn'):rl=='ng'?(nm||'người thương'):TT[rl][g]+(nm?' '+nm:''),toWord=()=>O.rl=='bb'?'bạn':O.rl=='ng'?(O.h?O.n:'người thương'):TT[O.rl][O.g],cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const REL={bb:{me:'mình',x:()=>'Cảm ơn bạn đã luôn ở bên mình.'},ng:{me:'mình',x:()=>'Cảm ơn người đã luôn ở bên, mình thương lắm.'},bm:{me:'con',x:t=>`Con luôn biết ơn và thương ${t} thật nhiều.`},tc:{me:'em',x:t=>`Em luôn biết ơn ${t} đã dạy dỗ em.`},dn:{me:'em',x:t=>`Cảm ơn ${t} đã luôn giúp đỡ em.`},nc:{me:'mình',x:()=>'Chúc bạn bình yên, dù ở nơi nào.'},bt:{me:'mình',x:()=>'Mình đã cố gắng nhiều rồi, tự hào về mình nhé.'},ch:{me:'con',x:()=>'Con luôn biết ơn và thương bố thật nhiều.'},me:{me:'con',x:()=>'Con luôn biết ơn và thương mẹ thật nhiều.'},anh:{me:'em',x:()=>'Em thương anh nhiều lắm.'},chi:{me:'em',x:()=>'Em thương chị nhiều lắm.'},em:{me:'anh/chị',x:()=>'Anh/chị luôn tự hào về em.'},gd:{me:'mình',x:()=>'Gia đình mình luôn là nơi để trở về.'},hx:{me:'mình',x:()=>'Cảm ơn tình làng nghĩa xóm.'}};
+const NM0={nc:'bạn',bt:'chính mình',ch:'bố',me:'mẹ',anh:'anh',chi:'chị',em:'em',gd:'cả nhà',hx:'hàng xóm'},NT={nc:'bạn',bt:'mình',ch:'bố',me:'mẹ',anh:'anh',chi:'chị',em:'em',gd:'cả nhà',hx:'hàng xóm'},eg=(rl=O.rl,g=O.g)=>({ch:'nam',anh:'nam',me:'nu',chi:'nu'})[rl]||g;
+const addr=(rl=O.rl,g=O.g,nm=O.h?O.n:'')=>rl=='bb'?(nm||'bạn'):rl=='ng'?(nm||'người thương'):TT[rl]?TT[rl][g]+(nm?' '+nm:''):['anh','chi','em'].includes(rl)?NM0[rl]+(nm?' '+nm:''):['ch','me'].includes(rl)?NM0[rl]:(nm||NM0[rl]),toWord=()=>O.rl=='bb'?'bạn':O.rl=='ng'?(O.h?O.n:'người thương'):TT[O.rl]?TT[O.rl][O.g]:NT[O.rl],cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const OPF=(R,me)=>({xmas:`Sắp đến Giáng sinh rồi, ${me} viết đôi dòng chúc ${R} nhé!`,bday:bdLine()||`Hôm nay là ngày đặc biệt của ${R}!`,tet:`Xuân về khắp nẻo đường, ${me} gửi lời chúc đến ${R}!`,w83:`Nhân ngày Quốc tế Phụ nữ 8/3, ${me} gửi đến ${R} lời chúc thật ngọt ngào!`,p2010:`Nhân ngày Phụ nữ Việt Nam 20/10, ${me} xin gửi đến ${R} lời chúc trân trọng nhất!`,g2011:`Nhân ngày Nhà giáo Việt Nam 20/11, ${me} xin gửi lời tri ân đến ${R}!`,val:`Valentine này, ${me} chỉ muốn nói với ${R} vài lời thật lòng!`,tt:`Trăng rằm sáng tỏ rồi, ${me} gửi ${R} lời chúc Trung thu thật vui!`});
-const mkMsg=()=>{const R=addr(),rl=REL[O.rl];return['Gửi '+R+',',OPF(R,rl.me)[O.occ],gs(R),rl.x(toWord()),...(O.pm?[O.pm]:[]),'',CL[O.occ]].join('\n')};
-function readForm(){const v=$('#nm').value.trim();O.n=v||'bạn';O.h=!!v;O.d=O.occ=='bday'?$('#bd').value:'';O.rl=$('#rl').value;O.pm=$('#pm').value.trim().slice(0,100);$('#lrc').value=mkLrc();$('#msg').value=mkMsg()}
+/* ===== HỒI TƯỞNG & TRI ÂN: chọn chế độ (O.m = 'ht' hồi tưởng nhớ người lâu không gặp | 'tn' tri ân người đã đồng hành); mục tiêu là #rl ===== */
+const vd=id=>{const e=$(id),v=e?e.value:'';if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return'';const b=new Date(v+'T00:00:00');return isNaN(b)||b>new Date()?'':v},memD=()=>vd('#mdt'),memV=()=>vd('#mls'),memM=()=>{const e=$('#mmv');return e&&(e.value==='ht'||e.value==='tn')?e.value:''},memT=()=>($('#mtx')?$('#mtx').value:'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,80);
+const MMH={'':'Chọn để thêm một đoạn kỷ niệm vào tờ giấy chúc.',ht:'Hồi tưởng: nhớ về người đã lâu không gặp.',tn:'Tri ân: cảm ơn người đã đồng hành trong thời gian qua.'};
+function setMm(v){v=v==='ht'||v==='tn'?v:'';$('#mmv').value=v;document.querySelectorAll('.mmb').forEach(x=>x.classList.toggle('on',x.dataset.m===v));$('#mmh').textContent=MMH[v];$('#mlw').style.display=v==='ht'?'':'none'}
+document.querySelectorAll('.mmb').forEach(x=>x.onclick=()=>{setMm(x.dataset.m);$('#mmv').dispatchEvent(new Event('change',{bubbles:true}))});setMm('');
+function memDur(d){if(!d)return'';const b=new Date(d+'T00:00:00'),t=new Date(),T=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(isNaN(b)||b>T)return'';let m=(T.getFullYear()-b.getFullYear())*12+T.getMonth()-b.getMonth();if(T.getDate()<b.getDate())m--;if(m>=12){const y=Math.floor(m/12),r=m%12;return y+' năm'+(r?' '+r+' tháng':'')}if(m>=1)return m+' tháng';const days=Math.round((T-b)/864e5);return days>0?days+' ngày':''}
+function memLines(R){const mm=O.m;if(!mm)return[];const rl=O.rl,tw=toWord(),dur=memDur(O.q),dl=memDur(O.v),k=(O.k||'').replace(/[\s.,;:!…]+$/,'').replace(/^./,c=>c.toLowerCase()),f=d=>new Date(d+'T00:00:00').toLocaleDateString('vi-VN'),bt=rl=='bt',nc=rl=='nc',
+P={bb:['mình','bạn'],ng:['mình',tw],nc:['mình','bạn'],bt:['mình','mình'],ch:['con','bố'],me:['con','mẹ'],bm:['con',tw],anh:['em','anh'],chi:['em','chị'],em:['anh/chị','em'],gd:['mình','cả nhà'],hx:['mình','hàng xóm'],tc:['em',tw],dn:['em',tw]}[rl]||['mình','bạn'],me=P[0],t=P[1],L=[''];
+if(mm=='ht'){
+if(O.q)L.push(bt?`Nhìn lại ${dur} qua (từ ${f(O.q)}), mình đã đi qua nhiều điều.`:['ch','me','bm','anh','chi','em','gd'].includes(rl)?`Tính từ ${f(O.q)} đến nay đã ${dur}, ${me} vẫn luôn nhớ ${t}.`:`${cap(me)} và ${t} biết nhau từ ${f(O.q)}, đến nay đã ${dur}.`);
+if(O.v&&!bt)L.push(`Đã ${dl} rồi (lần cuối ngày ${f(O.v)}) ${me} chưa gặp ${t}.`);
+L.push(k?`Nhớ lắm ${k}, ngày ấy đẹp biết bao.`:{bb:'Nhớ những ngày cười thật nhiều bên nhau, dù giờ mỗi người một nơi.',ng:'Nhớ những ngày đầu bên nhau, ngại ngùng mà đẹp lắm.',nc:'Nhớ những ngày đã qua, có vui có buồn, nhưng đều đã làm nên mình hôm nay.',bt:'Mình nhớ chính mình của ngày xưa, nhiều mơ ước và ít lo âu.',ch:'Con nhớ bố, nhớ dáng bố và những lời dặn dò giản dị.',me:'Con nhớ mẹ, nhớ bữa cơm và vòng tay ấm áp của mẹ.',bm:`Con nhớ ${t}, nhớ bữa cơm và vòng tay ấm áp của ${t}.`,anh:'Nhớ những ngày nhỏ cùng chơi, cùng giành nhau rồi lại cùng cười.',chi:'Nhớ những ngày nhỏ cùng chơi, cùng giành nhau rồi lại cùng cười.',em:'Nhớ những ngày nhỏ cùng chơi, cùng giành nhau rồi lại cùng cười.',gd:'Nhớ căn nhà, bữa cơm và những tiếng cười quây quần.',hx:'Nhớ con ngõ nhỏ, những câu chào buổi sáng và tình làng nghĩa xóm.',tc:`Nhìn lại, em vẫn nhớ từng giờ học và lời dặn dò của ${t}.`,dn:'Nhớ những ngày cùng nhau cố gắng và những tiếng cười giờ giải lao.'}[rl])
+}else{
+if(O.q)L.push(bt?`Suốt ${dur} qua (từ ${f(O.q)}), mình đã tự bước đi một chặng dài.`:nc?`Cảm ơn vì ${dur} (từ ${f(O.q)}) đã từng đi cùng nhau.`:`Suốt ${dur} qua (từ ${f(O.q)}), ${t} đã luôn đồng hành cùng ${me}.`);
+L.push(k?(bt?`Cảm ơn mình vì ${k}, mình sẽ nhớ mãi.`:`Cảm ơn ${t} vì ${k}, ${me} sẽ nhớ mãi.`):{bb:'Cảm ơn bạn vì đã luôn lắng nghe, ở bên và tin mình.',ng:'Cảm ơn người vì đã thương, đã hiểu và chưa từng buông tay mình.',nc:'Cảm ơn vì những điều đã qua, cả vui lẫn buồn, nhờ đó mình trưởng thành hơn.',bt:'Cảm ơn mình vì đã không bỏ cuộc, dù có những ngày thật mệt.',ch:'Con cảm ơn bố vì đã lặng lẽ gánh vác và luôn là chỗ dựa của con.',me:'Con cảm ơn mẹ vì đã hy sinh thầm lặng và yêu thương con vô điều kiện.',bm:`Con cảm ơn ${t} vì đã hy sinh thầm lặng và yêu thương con vô điều kiện.`,anh:'Em cảm ơn anh vì đã luôn che chở và nhường nhịn em.',chi:'Em cảm ơn chị vì đã luôn chăm lo và bảo vệ em.',em:'Cảm ơn em vì đã luôn ở bên và làm anh/chị thấy mình thật may mắn.',gd:'Cảm ơn cả nhà vì mái ấm luôn rộng cửa và những bữa cơm đủ đầy yêu thương.',hx:'Cảm ơn hàng xóm vì tình làng nghĩa xóm, những lần giúp đỡ nhau không tính toán.',tc:`Em cảm ơn ${t} đã dạy dỗ và dìu dắt em.`,dn:`Cảm ơn ${t} đã luôn giúp đỡ em.`}[rl])}
+L.push({bb:`Mong ${R} mang những ngày đẹp ấy theo để bước tiếp thật vững vàng, mình luôn ở phía sau cổ vũ.`,ng:'Mong mình cùng nắm tay bước tiếp, thật nhiều bình yên và hạnh phúc ở phía trước.',nc:`Chúc ${R} thật bình yên và hạnh phúc, mỗi người đều bước tiếp thật tốt.`,bt:'Mình ơi, cứ bước tiếp thật nhẹ nhàng, mình xứng đáng với mọi điều tốt đẹp.',ch:'Con mong bố luôn bình an, khoẻ mạnh để cùng con bước tiếp chặng đường phía trước.',me:'Con mong mẹ luôn bình an, khoẻ mạnh để cùng con bước tiếp chặng đường phía trước.',bm:`Con mong ${t} luôn bình an, khoẻ mạnh để cùng con bước tiếp chặng đường phía trước.`,anh:'Chúc anh luôn khoẻ mạnh, vững vàng, em sẽ cùng anh bước tiếp.',chi:'Chúc chị luôn khoẻ mạnh, vững vàng, em sẽ cùng chị bước tiếp.',em:'Chúc em luôn khoẻ mạnh, tự tin bước tiếp, anh/chị luôn ở phía sau.',gd:'Mong cả nhà luôn bình an, đủ đầy để cùng nhau bước tiếp.',hx:'Chúc hàng xóm luôn khoẻ, nhà nhà êm ấm, tình làng nghĩa xóm mãi bền lâu.',tc:`Em chúc ${t} thật nhiều sức khoẻ, và em sẽ bước tiếp thật vững với những điều ${t} đã dạy.`,dn:`Chúc ${t} bước tiếp thật vững vàng, thăng tiến và gặp thật nhiều điều tốt đẹp.`}[rl]+(mm=='ht'&&!bt&&!nc?' Mong sớm có ngày gặp lại.':''));
+return L}
+const mkMsg=()=>{const R=addr(),rl=REL[O.rl];return['Gửi '+R+',',OPF(R,rl.me)[O.occ],gs(R),...(O.m?[]:[rl.x(toWord())]),...memLines(R),...(O.pm?[O.pm]:[]),'',CL[O.occ]].join('\n')};
+function readForm(){const v=$('#nm').value.trim();O.n=v||'bạn';O.h=!!v;O.d=O.occ=='bday'?$('#bd').value:'';O.rl=$('#rl').value;O.pm=$('#pm').value.trim().slice(0,100);O.q=memD();O.k=memT();O.m=memM();O.v=memV();$('#lrc').value=mkLrc();$('#msg').value=mkMsg()}
 const GL='Gửi theo cả trái tim|Mong {n} {w1}|Chúc {n} {w2}|Một lời chúc thật chân thành|Ngày hôm nay thật đặc biệt|Cùng mỉm cười nhé|Vạn điều tốt lành sẽ đến|Chúc {n} thật nhiều niềm vui'.split('|'),mix=t=>t.split('|').flatMap((l,i)=>i<8?[l,GL[i]]:[l]);
 LY.w83=mix('Tháng ba nắng ấm đã về|Hoa tươi thắm sắc dành tặng người|Nụ cười dịu dàng như ánh bình minh|{n} là điều đẹp nhất|Mồng tám tháng ba rộn ràng|Một ngày để yêu thương|Bó hoa nhỏ gửi trao đến {n}|Mong {n} luôn rạng rỡ|Chúc mừng 8 tháng 3|Mãi xinh tươi nhé');
 LY.p2010=mix('Tháng mười hoa nở đầy trời|Hai mươi tháng mười gửi lời tri ân|Cảm ơn {n} đã luôn tần tảo|Những nhọc nhằn lặng thầm|Bao yêu thương không kể hết|Đóa hồng đỏ thắm trao tay|Hôm nay {n} được nghỉ ngơi|Mong {n} nhiều niềm vui|Chúc mừng ngày 20 tháng 10|Hạnh phúc ở bên {n}');
@@ -1602,9 +1687,9 @@ if(pr>.55)[[130,205],[420,182],[215,72]].forEach(([x,y],i)=>{d.save();d.translat
 if(pr>.25){d.globalAlpha=.85*K(pr,.25,.1);cf.slice(0,28).forEach(c=>{d.fillStyle=c.c<.5?'#ffd21f':'#ff9fc4';d.beginPath();d.ellipse(c.x+Math.sin(n*.8+c.p)*20,(c.y+n*c.v*.5)%340,c.r*.8,c.r*.5,n+c.p,0,7);d.fill()})}}
 function decor(n){const t0=tl[0].start,pr=K(n,t0,Math.max(1,tl.at(-1).start-t0)),q=pr*18,v=i=>ez(Math.max(0,Math.min(1,q-i)));d.clearRect(0,0,540,340);d.lineCap='round';d.globalAlpha=1;({xmas:dX,bday:dB,tet:dT,w83:dF,p2010:dF,g2011:dG,val:dH,tt:dM})[O.occ](n,pr,v);d.globalAlpha=1}
 function tick(){const now=(performance.now()-t0)/1000;
-if(now<END){ed(now);decor(now)}else{stage.classList.add('scene');const s=now-END;draw(s);if(s>NA){stage.classList.add('done');$('#note').classList.add('on');$('#nt').textContent=noteTxt.slice(0,Math.floor((s-NA-.5)/NS))}}
+if(now<END){ed(now);decor(now)}else{stage.classList.add('scene');const s=now-END;draw(s);if(s>NA){stage.classList.add('done');$('#note').classList.add('on');$('#nt').textContent=noteTxt.slice(0,Math.floor((s-NA-.5)/NS));if(pqSt==='idle'&&s>NA+.5+noteTxt.length*NS+1.2)pqCheck()}}
 requestAnimationFrame(tick)}
-function start(f){if(f===true)readForm();stage.classList.toggle('rx',RX);stage.classList.remove('done');const it=parseLrc($('#lrc').value);if(!it.length)return;const oc=OC[O.occ];stage.dataset.occ=O.occ;$('#tab').textContent=oc.tab;$('#nh').textContent=oc.h;NA=oc.na;tl=build(it);END=it.at(-1)[0]+3.5;noteTxt=$('#msg').value;NS=Math.min(.06,18/Math.max(1,noteTxt.length));
+function start(f){window.mpPause&&mpPause();if(f===true)readForm();stage.classList.toggle('rx',RX);stage.classList.remove('done');pqReset('idle');const it=parseLrc($('#lrc').value);if(!it.length)return;const oc=OC[O.occ];stage.dataset.occ=O.occ;$('#tab').textContent=oc.tab;$('#nh').textContent=oc.h;NA=oc.na;tl=build(it);END=it.at(-1)[0]+3.5;noteTxt=$('#msg').value;NS=Math.min(.06,18/Math.max(1,noteTxt.length));{const nl=noteTxt.length,nt=$('#note');nt.style.fontSize=nl>340?'clamp(11px,3.4cqw,19px)':nl>240?'clamp(12px,3.9cqw,22px)':'';nt.style.top=nl>240?'18%':''}
 $('#start').style.display='none';$('#panel').classList.remove('show');stage.classList.remove('scene');$('#note').classList.remove('on');$('#nt').textContent='';
 fit();setSong(oc.mp3);vid.currentTime=0;vid.play().catch(()=>{});t0=performance.now();if(!started){started=true;requestAnimationFrame(tick)}}
 const SONG=aud.getAttribute('src');let fb=0;
@@ -1617,8 +1702,8 @@ if(o=='bday'){const b=new Date($('#bd').value+'T00:00:00');if(isNaN(b))return'';
 else if(LUN[o])nx=LUN[o].map(x=>new Date(x+'T00:00:00')).find(x=>x>=T);
 else{const[m,dd]=FIX[o].split('-');nx=new Date(T.getFullYear(),m-1,+dd);if(nx<T)nx.setFullYear(T.getFullYear()+1)}
 if(!nx)return'';const n=Math.round((nx-T)/864e5);return n?`Còn ${n} ngày nữa là ${LB[o]}`:`Hôm nay là ${LB[o]}!`}
-function goHome(){$('#panel').classList.remove('show');aud.pause();vid.pause();$('#gate').style.display='none';$('#start').style.display='flex'}
-function linkUrl(){const u=new URL(location.href);u.search='';u.hash='';const n=$('#nm').value.trim();u.searchParams.set('dip',DN[O.occ]);if(n)u.searchParams.set('ten',n);if(O.occ=='bday'&&$('#bd').value)u.searchParams.set('ns',$('#bd').value);if(O.g!='kx')u.searchParams.set('gt',O.g);if($('#rl').value!='bb')u.searchParams.set('qh',$('#rl').value);const pm=$('#pm').value.trim().slice(0,100);if(pm)u.searchParams.set('ln',pm);return u.toString()}
+function goHome(){pqReset('off');$('#panel').classList.remove('show');aud.pause();vid.pause();$('#gate').style.display='none';$('#start').style.display='flex'}
+function linkUrl(){const u=new URL(location.href);u.search='';u.hash='';const n=$('#nm').value.trim();u.searchParams.set('dip',DN[O.occ]);if(n)u.searchParams.set('ten',n);if(O.occ=='bday'&&$('#bd').value)u.searchParams.set('ns',$('#bd').value);if(O.g!='kx')u.searchParams.set('gt',O.g);if($('#rl').value!='bb')u.searchParams.set('qh',$('#rl').value);const pm=$('#pm').value.trim().slice(0,100);if(pm)u.searchParams.set('ln',pm);if(memD())u.searchParams.set('qn',memD());if(memT())u.searchParams.set('kn',memT());if(memM())u.searchParams.set('mm',memM());if(memV())u.searchParams.set('ls',memV());return u.toString()}
 const MKT=$('#mk').textContent,qrHide=()=>{$('#qi').style.display='none';$('#qd').style.display='none'};
 function lkShow(on){$('#lk').style.display=on?'flex':'none';$('#mk').textContent=on?'Ẩn link':MKT;$('#mk').setAttribute('aria-expanded',on);if(!on)qrHide()}
 $('#mk').onclick=()=>{if($('#lk').style.display==='flex')return lkShow(false);$('#lnk').value=linkUrl();lkShow(true);markCreated();$('#lk').scrollIntoView({behavior:'smooth',block:'nearest'})};
@@ -1630,7 +1715,7 @@ $('#skip').onclick=()=>{const n=(performance.now()-t0)/1000;t0=performance.now()
 $('#gogo').onclick=()=>{$('#gate').style.display='none';RX=true;start(true)};
 $('#mine').onclick=()=>{RX=false;LINKED=false;if(LOCKED)applyLock(true);$('#gate').style.display='none';$('#start').style.display='flex'};
 /* ===== UNLOCK: khoá nhập tên / ngày sinh / ... Mật mã nằm ở máy chủ (biến UNLOCK_PW), không có trong trang. Sửa thiệp mẫu ở đây ===== */
-const DEF={n:'Ngọc Khánh',d:'2007-04-26',g:'nu',rl:'bb',pm:''};
+const DEF={n:'Ngọc Khánh',d:'2007-04-26',g:'nu',rl:'bb',pm:'',q:'',k:''};
 let LOCKED=true,tries=0,CREATED=false,READY=false,LINKED=false;
 const mas=s=>`<svg class="mas" data-s="${s}" viewBox="0 0 64 64" aria-hidden="true"><path class="sh" d="M21 31V23a11 11 0 0 1 22 0v8" fill="none" stroke="var(--c)" stroke-width="5.5" stroke-linecap="round"/><rect x="11" y="29" width="42" height="30" rx="10" fill="var(--c)"/><circle cx="20" cy="48" r="3.6" fill="#fff" opacity=".4"/><circle cx="44" cy="48" r="3.6" fill="#fff" opacity=".4"/><g class="e e-open" fill="var(--onc)"><circle cx="25" cy="41" r="2.8"/><circle cx="39" cy="41" r="2.8"/></g><g class="e e-shy" fill="none" stroke="var(--onc)" stroke-width="2.2" stroke-linecap="round"><path d="M21.5 41q3.5 3.5 7 0M35.5 41q3.5 3.5 7 0"/></g><g class="e e-ok" fill="none" stroke="var(--onc)" stroke-width="2.2" stroke-linecap="round"><path d="M21.5 43q3.5-5 7 0M35.5 43q3.5-5 7 0"/></g><g class="e e-bad" fill="none" stroke="var(--onc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 38l6 3-6 3M42 38l-6 3 6 3"/></g><path class="m m-idle" d="M28 49q4 3.5 8 0" fill="none" stroke="var(--onc)" stroke-width="2.2" stroke-linecap="round"/><path class="m m-bad" d="M28 52q4-4 8 0" fill="none" stroke="var(--onc)" stroke-width="2.2" stroke-linecap="round"/><path class="m m-ok" d="M26.5 47.5q5.5 8 11 0z" fill="var(--onc)" stroke="var(--onc)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const setMas=st=>{const m=$('#ulm .mas');if(m)m.dataset.s=st};
@@ -1638,8 +1723,8 @@ function renderBar(){const[y,m,d]=DEF.d.split('-');
 $('#lkbar').innerHTML=mas(LOCKED?'idle':'ok')+(LOCKED?`<div><b>${LINKED?'Thiệp từ link bạn vừa mở':'Đang dùng thiệp mẫu'}</b><small>${LINKED?esc($('#nm').value||'bạn'):esc(DEF.n)+' · '+d+'/'+m+'/'+y}</small></div><button class="lkb" id="lkbtn">Mở khoá</button>`:`<div><b>Đã mở khoá</b><small>Điền tên, ngày sinh… tuỳ ý</small></div><button class="lkb" id="lkbtn">Khoá lại</button>`);
 $('#lkbtn').onclick=LOCKED?openUl:()=>{applyLock(true);toast('Đã khoá lại, dùng lại thiệp mẫu')}}
 function applyLock(on){LOCKED=on;CREATED=false;if(on)LINKED=false;if(READY)pubUi();$('#start').classList.toggle('lockd',on);
-if(on){$('#nm').value=DEF.n;$('#bd').value=DEF.d;$('#rl').value=DEF.rl;$('#pm').value=DEF.pm;O.g=DEF.g;document.querySelectorAll('.gd').forEach(x=>x.classList.toggle('on',x.dataset.g===DEF.g))}
-document.querySelectorAll('#nm,#bd,#rl,#pm,.gd').forEach(e=>e.disabled=on);renderBar()}
+if(on){$('#nm').value=DEF.n;$('#bd').value=DEF.d;$('#rl').value=DEF.rl;$('#pm').value=DEF.pm;$('#mdt').value=DEF.q;$('#mtx').value=DEF.k;$('#mls').value='';setMm('');O.g=DEF.g;document.querySelectorAll('.gd').forEach(x=>x.classList.toggle('on',x.dataset.g===DEF.g))}
+document.querySelectorAll('#nm,#bd,#rl,#pm,#mdt,#mtx,#mls,.gd,.mmb').forEach(e=>e.disabled=on);renderBar()}
 function ulText(h,p){$('#ulh').textContent=h;$('#uls').textContent=p}
 function openUl(){tries=0;$('#ulm').innerHTML=mas('idle');ulText('Nhập mật mã nha','Chỉ chủ thiệp mới mở được thôi nè');const p=$('#pw');p.value='';p.disabled=false;$('#ul').classList.add('show');$('#ul').setAttribute('aria-hidden','false');setTimeout(()=>p.focus(),60)}
 function closeUl(){$('#ul').classList.remove('show');$('#ul').setAttribute('aria-hidden','true');$('#pw').blur()}
@@ -1657,18 +1742,87 @@ $('#pw').oninput=()=>setMas($('#pw').value?'shy':'idle');
 $('#ulok').onclick=tryPw;$('#ulno').onclick=closeUl;$('#ul').onclick=e=>{if(e.target.id==='ul')closeUl()};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ul').classList.contains('show'))closeUl()});
+$('#mdt').max=$('#mls').max=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 applyLock(true);
 const Q=new URLSearchParams(location.search),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),dip=own(DM,Q.get('dip'))?DM[Q.get('dip')]:undefined;
-if(dip){document.querySelector(`.oc[data-o=${dip}]`).click();$('#nm').value=(Q.get('ten')||'').slice(0,24);const ns=Q.get('ns')||'';$('#bd').value=/^\d{4}-\d{2}-\d{2}$/.test(ns)?ns:'';const gt=Q.get('gt')||'kx';if(gt=='nu'||gt=='nam'||gt=='kx'){O.g=gt;document.querySelectorAll('.gd').forEach(x=>x.classList.toggle('on',x.dataset.g===gt))}const qh=Q.get('qh');$('#rl').value=own(REL,qh)?qh:'bb';$('#pm').value=(Q.get('ln')||'').slice(0,100);$('#gate').dataset.o=dip;$('#gn').textContent=addr($('#rl').value,O.g,$('#nm').value.trim());$('#gd').textContent=GD[dip];$('#gc').textContent=countdown(dip);$('#start').style.display='none';$('#gate').style.display='flex';LINKED=true;renderBar()}
+if(dip){document.querySelector(`.oc[data-o=${dip}]`).click();$('#nm').value=(Q.get('ten')||'').slice(0,24);const ns=Q.get('ns')||'';$('#bd').value=/^\d{4}-\d{2}-\d{2}$/.test(ns)?ns:'';const gt=Q.get('gt')||'kx';if(gt=='nu'||gt=='nam'||gt=='kx'){O.g=gt;document.querySelectorAll('.gd').forEach(x=>x.classList.toggle('on',x.dataset.g===gt))}const qh=Q.get('qh');$('#rl').value=own(REL,qh)?qh:'bb';$('#pm').value=(Q.get('ln')||'').slice(0,100);{const qn=Q.get('qn')||'';$('#mdt').value=/^\d{4}-\d{2}-\d{2}$/.test(qn)?qn:'';$('#mtx').value=(Q.get('kn')||'').slice(0,80);const ls=Q.get('ls')||'';$('#mls').value=/^\d{4}-\d{2}-\d{2}$/.test(ls)?ls:'';let mm=Q.get('mm');if(mm!=='ht'&&mm!=='tn')mm=(qn||Q.get('kn'))?'tn':'';setMm(mm)}$('#gate').dataset.o=dip;$('#gn').textContent=addr($('#rl').value,O.g,$('#nm').value.trim());$('#gd').textContent=GD[dip];$('#gc').textContent=countdown(dip);$('#start').style.display='none';$('#gate').style.display='flex';LINKED=true;renderBar()}
 document.querySelectorAll('.gd').forEach(b=>b.onclick=()=>{O.g=b.dataset.g;document.querySelectorAll('.gd').forEach(x=>x.classList.toggle('on',x===b))});
-const IC=id=>$('#'+id).innerHTML,HELP=[['Ở trang chủ'],[0,'Sinh nhật · Giáng sinh · Tết · 8/3 · 20/10 · 20/11 · Valentine · Trung thu','Chọn dịp. Màu nền, cảnh, hình trang trí và nhạc đổi theo dịp bạn chọn.'],[0,'Tên người nhận','Tên được ghi vào tiêu đề, lời hát dạng code và tờ giấy chúc.'],[0,'Nữ · Nam · Không nêu','Chọn lời chúc hợp với người nhận. “Không nêu” dùng lời chúc chung.'],[0,'Ngày sinh (chỉ khi chọn Sinh nhật)','Thiệp tính tuổi và báo còn mấy ngày nữa tới sinh nhật, hoặc chúc ngay nếu đúng hôm nay.'],[0,'Tuỳ chỉnh thêm','Chọn người nhận là bạn bè, người yêu, bố mẹ, thầy cô hay đồng nghiệp để đổi cách xưng hô, và viết thêm lời nhắn riêng.'],[0,'Mở thiệp','Xem thiệp ngay trên máy bạn và bật nhạc.'],[0,'Lấy link gửi người nhận','Tạo link đã điền sẵn dịp, tên, giới tính. Người nhận mở link là thấy đúng tấm thiệp. Bấm lần nữa (nút đổi thành “Ẩn link”) để ẩn link đi. Sửa thông tin khi link đang hiện thì link tự cập nhật.'],[0,'Sao chép · Chia sẻ','Sao chép link, hoặc gửi thẳng qua Zalo, Messenger nếu máy hỗ trợ.'],[0,'Mã QR','Tạo mã QR của link để in lên thiệp giấy hoặc dán vào quà. Bấm “Tải QR” để lưu ảnh, hoặc nhấn giữ ảnh.'],[0,'Đăng vào “Thiệp trong 24 giờ qua”','Ai cũng đăng được, không cần mở khoá. Sau khi tạo thiệp (bấm Mở thiệp hoặc Lấy link), mục này và nút Đăng thiệp mới hiện ra. Chọn Công khai (ai cũng xem được), Đặt mật khẩu (chỉ người có mật khẩu xem được) hoặc Không đăng (từ chối đăng), rồi bấm Đăng thiệp. Không bấm thì thiệp không được đăng. Khi chưa mở khoá, thiệp đăng vẫn là thiệp mẫu; thiệp mở từ link của người khác thì không đăng được. Link bạn gửi trực tiếp cho người nhận vẫn mở bình thường.'],[0,'Thiệp trong 24 giờ qua','Danh sách thiệp mọi người vừa tạo trong 24 giờ gần nhất. Thiệp công khai bấm “Mở” là xem. Thiệp riêng tư phải nhập đúng mật khẩu, bạn có thể nhập lại bao nhiêu lần cũng được. Quá 24 giờ thiệp tự xoá. Mục này chỉ hiện khi web chạy cùng máy chủ.'],['Khi xem thiệp (góc trên bên phải)'],['rec','Chế độ quay màn hình','Ẩn hết nút và chạy lại thiệp từ đầu để bạn quay màn hình. Chạm 2 lần để hiện lại nút.'],['bmute','Tắt / bật tiếng','Tắt hoặc bật nhạc nền.'],['skip','Bỏ qua','Nhảy tới phần kế tiếp: từ lời hát dạng code sang cảnh, rồi sang tờ giấy chúc.'],['pubq','Đăng thiệp','Đăng nhanh thiệp vừa tạo vào “Thiệp trong 24 giờ qua”. Nếu bạn chọn đặt mật khẩu, nút sẽ đưa bạn về trang chủ để nhập mật khẩu. Người nhận qua link không thấy nút này.'],['home2','Trang chủ','Quay lại màn chọn dịp để làm tấm thiệp khác.'],['gear','Sửa lời','Chỉnh lời hát dạng code và lời chúc rồi bấm Chạy lại. Người nhận qua link không thấy nút này.'],['Màn của người nhận'],[0,'Mở thiệp','Bấm để bắt đầu, vì trình duyệt chỉ cho phát nhạc sau khi bạn chạm.'],[0,'Tạo thiệp của riêng bạn','Chuyển sang trang chủ để làm một tấm thiệp mới.']];
+const IC=id=>$('#'+id).innerHTML,HELP=[['Ở trang chủ'],[0,'Sinh nhật · Giáng sinh · Tết · 8/3 · 20/10 · 20/11 · Valentine · Trung thu','Chọn dịp. Màu nền, cảnh, hình trang trí và nhạc đổi theo dịp bạn chọn.'],[0,'Tên người nhận','Tên được ghi vào tiêu đề, lời hát dạng code và tờ giấy chúc.'],[0,'Nữ · Nam · Không nêu','Chọn lời chúc hợp với người nhận. “Không nêu” dùng lời chúc chung.'],[0,'Ngày sinh (chỉ khi chọn Sinh nhật)','Thiệp tính tuổi và báo còn mấy ngày nữa tới sinh nhật, hoặc chúc ngay nếu đúng hôm nay.'],[0,'Tuỳ chỉnh thêm','Chọn người nhận là bạn bè, người yêu, bố mẹ, thầy cô hay đồng nghiệp để đổi cách xưng hô, và viết thêm lời nhắn riêng.'],[0,'Gửi cho (mục tiêu)','Chọn bản thân, người yêu, người xưa cũ, cha, mẹ, bạn bè, anh, chị, em, gia đình, hàng xóm, thầy cô hoặc đồng nghiệp. Cách xưng hô và lời chúc đổi theo mục tiêu.'],[0,'Hồi tưởng & tri ân','Hồi tưởng: nhớ về người đã lâu không gặp (có thể điền ngày quen nhau và lần cuối gặp). Tri ân: cảm ơn người đã đồng hành trong thời gian qua. Thêm một kỷ niệm khó quên nếu muốn. Tờ giấy chúc sẽ có đoạn nói về thời gian đã qua, hoài niệm hoặc lời cảm ơn, rồi lời chúc để cùng bước tiếp. Chọn “Không” thì thiệp giữ nguyên như cũ. Thông tin đi theo link và mã QR.'],[0,'Mở thiệp','Xem thiệp ngay trên máy bạn và bật nhạc.'],[0,'Lấy link gửi người nhận','Tạo link đã điền sẵn dịp, tên, giới tính. Người nhận mở link là thấy đúng tấm thiệp. Bấm lần nữa (nút đổi thành “Ẩn link”) để ẩn link đi. Sửa thông tin khi link đang hiện thì link tự cập nhật.'],[0,'Sao chép · Chia sẻ','Sao chép link, hoặc gửi thẳng qua Zalo, Messenger nếu máy hỗ trợ.'],[0,'Mã QR','Tạo mã QR của link để in lên thiệp giấy hoặc dán vào quà. Bấm “Tải QR” để lưu ảnh, hoặc nhấn giữ ảnh.'],[0,'Đăng vào “Thiệp trong 24 giờ qua”','Ai cũng đăng được, không cần mở khoá. Sau khi tạo thiệp (bấm Mở thiệp hoặc Lấy link), mục này và nút Đăng thiệp mới hiện ra. Chọn Công khai (ai cũng xem được), Đặt mật khẩu (chỉ người có mật khẩu xem được) hoặc Không đăng (từ chối đăng), rồi bấm Đăng thiệp. Không bấm thì thiệp không được đăng. Khi chưa mở khoá, thiệp đăng vẫn là thiệp mẫu; thiệp mở từ link của người khác thì không đăng được. Link bạn gửi trực tiếp cho người nhận vẫn mở bình thường. Khi thiệp chạy xong lời chúc cuối, web cũng hỏi “Bạn có muốn đăng thiệp này trong vòng 24 giờ không?” với ba lựa chọn: Có, có mật khẩu · Có, không mật khẩu · Từ chối. Nhiều người có thể đăng thiệp giống nhau, kể cả thiệp mẫu hay trùng tên. Mỗi người chỉ đăng được 4 thiệp trong 24 giờ (tính theo mạng đang dùng), đăng đủ thì chờ hết 24 giờ kể từ thiệp cũ nhất.'],[0,'Trình phát nhạc (cuối trang chủ)','Bấm vào để mở, chọn bài trong danh sách (Tìm em · Quá khứ anh chẳng thể nào quên · Anh chỉ là người thay thế). Hết bài thì tự chuyển bài kế tiếp. Có phát/tạm dừng, bài trước/sau, tua, âm lượng và tắt tiếng, phát ngẫu nhiên, lặp lại (tắt · cả danh sách · một bài). Nhạc trang chủ tự dừng khi bạn mở thiệp.'],[0,'Thiệp trong 24 giờ qua','Danh sách thiệp mọi người vừa tạo trong 24 giờ gần nhất. Thiệp công khai bấm “Mở” là xem. Thiệp riêng tư phải nhập đúng mật khẩu, bạn có thể nhập lại bao nhiêu lần cũng được. Quá 24 giờ thiệp tự xoá. Mục này chỉ hiện khi web chạy cùng máy chủ.'],['Khi xem thiệp (góc trên bên phải)'],['rec','Chế độ quay màn hình','Ẩn hết nút (và cả hộp hỏi đăng thiệp) để bạn quay màn hình. Thiệp vẫn chạy tiếp, không bị chạy lại từ đầu. Chạm 2 lần để hiện lại nút.'],['bmute','Tắt / bật tiếng','Tắt hoặc bật nhạc nền.'],['skip','Bỏ qua','Nhảy tới phần kế tiếp: từ lời hát dạng code sang cảnh, rồi sang tờ giấy chúc.'],['pubq','Đăng thiệp','Đăng nhanh thiệp vừa tạo vào “Thiệp trong 24 giờ qua”. Nếu bạn chọn đặt mật khẩu, nút sẽ đưa bạn về trang chủ để nhập mật khẩu. Người nhận qua link không thấy nút này.'],['home2','Trang chủ','Quay lại màn chọn dịp để làm tấm thiệp khác.'],['gear','Sửa lời','Chỉnh lời hát dạng code và lời chúc rồi bấm Chạy lại. Người nhận qua link không thấy nút này.'],['Màn của người nhận'],[0,'Mở thiệp','Bấm để bắt đầu, vì trình duyệt chỉ cho phát nhạc sau khi bạn chạm.'],[0,'Tạo thiệp của riêng bạn','Chuyển sang trang chủ để làm một tấm thiệp mới.']];
 $('#hl').innerHTML=HELP.map(r=>r.length==1?`<h3>${r[0]}</h3>`:`<div class="hr">${r[0]?`<i>${IC(r[0])}</i>`:''}<div><b>${r[1]}</b><br>${r[2]}</div></div>`).join('');
 $('#mnu').onclick=()=>$('#help').classList.add('show');$('#hx').onclick=()=>$('#help').classList.remove('show');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
-$('#rec').onclick=()=>{stage.classList.add('clean');start();toast('Chế độ quay: chạm 2 lần để hiện lại nút')};
+$('#rec').onclick=()=>{stage.classList.add('clean');toast('Chế độ quay: chạm 2 lần để hiện lại nút')};
 let lt=0;stage.addEventListener('pointerdown',()=>{const n=Date.now();if(n-lt<400&&stage.classList.contains('clean'))stage.classList.remove('clean');lt=n});
 $('#qrb').onclick=()=>{try{const url=$('#lnk').value;let q=null;for(let tn=4;tn<=40&&!q;tn++){try{const z=new QRM.QRCode(tn,QRM.EC.M);z.addData(url);z.make();q=z}catch(e){q=null}}if(!q)throw 0;const n=q.getModuleCount(),z=8,m=4,c=document.createElement('canvas');c.width=c.height=(n+2*m)*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*z,(r+m)*z,z,z);$('#qi').src=c.toDataURL();$('#qi').style.display='block';$('#qi').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){toast('Không tạo được mã QR')}};
 addEventListener('resize',()=>tl&&fit());document.fonts&&document.fonts.load("700 76px 'Dancing Script'");
+
+/* ===== TRÌNH PHÁT NHẠC (cuối trang chủ): chọn bài, tự chuyển bài khi hết, tua, âm lượng, ngẫu nhiên, lặp ===== */
+(()=>{
+const MPL=[{t:'Tìm em',a:'VietZ Remix',f:'timem.mp3',d:28.4},{t:'Quá khứ anh chẳng thể nào quên',a:'',f:'quakhu.mp3',d:20.9},{t:'Anh chỉ là người thay thế',a:'',f:'thaythe.mp3',d:27},
+{t:"Bạn tình ơi",a:'',f:'Bantinhoi.mp3',d:24.5},
+{t:"Chắc em đã quên rồi",a:'',f:'Chacemdaquenroi.mp3',d:31.1},
+{t:"Chờ anh về",a:'',f:'Choanhve.mp3',d:24.0},
+{t:"Cô gái vàng - Thích hôn",a:'',f:'Cogaivang-thichhon.mp3',d:24.3},
+{t:"Em của quá khứ",a:'',f:'Emcuaquakhu.mp3',d:23.5},
+{t:"Hẹn hò nhưng không yêu",a:'',f:'Henhonhungkhongyeu.mp3',d:24.3},
+{t:"Hơn cả mây trời",a:'',f:'Honcamaytroi.mp3',d:23.7},
+{t:"Kẻ cắp gặp bà già",a:'',f:'Kecapgapbagia.mp3',d:21.7},
+{t:"Khóc cùng em v2",a:'',f:'Khoccungemv2.mp3',d:38.9},
+{t:"Không cảm xúc",a:'',f:'Khongcamxuc.mp3',d:31.3},
+{t:"Losing Interest",a:'',f:'Losinginterest.mp3',d:31.2},
+{t:"Mix không nhớ tên",a:'',f:'Mixkhongnhoten.mp3',d:37.5},
+{t:"Ngủ ngon nhé vợ tương lai",a:'',f:'Ngungonnhevotuonglai.mp3',d:24.9},
+{t:"Phía sau em",a:'',f:'Phiasauem.mp3',d:30.2},
+{t:"Thời gian sẽ trả lời",a:'',f:'Thoigiansetraloi.mp3',d:31.6},
+{t:"Thương người không thương",a:'',f:'Thuongnguoikhongthuong.mp3',d:24.8},
+{t:"Trương Đình Hoàng",a:'',f:'TruongDinhHoang.mp3',d:31.2},
+{t:"Vừa hận vừa yêu",a:'',f:'Vuahanvuayeu.mp3',d:34.1}];
+const root=$('#mp'),A=new Audio(),mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const I={play:'<path d="M8 5v14l11-7z"/>',pause:'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>',mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+let idx=-1,shuf=false,rep=1,drag=false,VK='thiep_mp_vol';
+A.preload='metadata';
+try{const v=localStorage.getItem(VK);if(v!==null&&+v>=0&&+v<=100)$('#mpvo').value=v}catch(e){}
+A.volume=$('#mpvo').value/100;
+$('#mpl').innerHTML=MPL.map((m,i)=>`<li><button type="button" data-i="${i}"><span class="no">${i+1}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tt">${esc(m.t)}${m.a?`<small>${esc(m.a)}</small>`:''}</span><span class="du">${mmss(m.d)}</span></button></li>`).join('');
+const items=[...document.querySelectorAll('#mpl button')];
+function ui(){const pl=!A.paused&&!A.ended;root.classList.toggle('play',pl);
+ $('#mppl').innerHTML=svg(pl?I.pause:I.play);$('#mpq').innerHTML=svg(pl?I.pause:I.play);
+ $('#mppl').setAttribute('aria-label',pl?'Tạm dừng':'Phát');$('#mpq').setAttribute('aria-label',pl?'Tạm dừng':'Phát');
+ const m=MPL[idx];$('#mpn').textContent=m?m.t:'Nghe nhạc';
+ $('#mpa').textContent=m?(pl?'Đang phát':'Tạm dừng')+' · '+(idx+1)+'/'+MPL.length:'Bấm để chọn bài';
+ items.forEach((b,i)=>b.classList.toggle('on',i===idx))}
+function meta(){try{if(!('mediaSession' in navigator)||!MPL[idx])return;navigator.mediaSession.metadata=new MediaMetadata({title:MPL[idx].t,artist:MPL[idx].a||'Thiệp online',album:'Thiệp online'})}catch(e){}}
+function load(i,go){idx=(i+MPL.length)%MPL.length;A.src=MPL[idx].f;A.load();$('#mps').value=0;$('#mpcur').textContent='0:00';$('#mpdur').textContent=mmss(MPL[idx].d);meta();ui();if(go){const p=A.play();if(p&&p.catch)p.catch(()=>ui())}}
+const rnd=()=>{if(MPL.length<2)return 0;let n;do n=Math.floor(Math.random()*MPL.length);while(n===idx);return n};
+function next(auto){if(idx<0)return load(shuf?rnd():0,true);if(shuf)return load(rnd(),true);
+ if(idx+1>=MPL.length&&auto&&rep===0){A.pause();A.currentTime=0;ui();return}load(idx+1,true)}
+function prev(){if(idx<0)return load(0,true);if(A.currentTime>3){A.currentTime=0;return}load(shuf?rnd():idx-1,true)}
+function toggle(){if(idx<0)return load(shuf?rnd():0,true);if(A.paused){const p=A.play();if(p&&p.catch)p.catch(()=>ui())}else A.pause()}
+A.addEventListener('play',ui);A.addEventListener('pause',ui);
+A.addEventListener('ended',()=>{if(rep===2){A.currentTime=0;A.play().catch(()=>ui());return}next(true)});
+A.addEventListener('loadedmetadata',()=>{if(isFinite(A.duration)&&idx>=0){MPL[idx].d=A.duration;$('#mpdur').textContent=mmss(A.duration);const du=items[idx].querySelector('.du');if(du)du.textContent=mmss(A.duration)}});
+A.addEventListener('timeupdate',()=>{if(drag||!isFinite(A.duration)||!A.duration)return;$('#mps').value=Math.round(A.currentTime/A.duration*1000);$('#mpcur').textContent=mmss(A.currentTime)});
+A.addEventListener('error',()=>{if(idx>=0){$('#mpa').textContent='Không phát được bài này, thử bài khác';root.classList.remove('play')}});
+const sk=$('#mps');
+['pointerdown','touchstart','mousedown'].forEach(e=>sk.addEventListener(e,()=>{drag=true},{passive:true}));
+['pointerup','touchend','mouseup','change','blur'].forEach(e=>sk.addEventListener(e,()=>{drag=false}));
+sk.addEventListener('input',()=>{if(idx<0){sk.value=0;return}const d=isFinite(A.duration)&&A.duration?A.duration:MPL[idx].d;$('#mpcur').textContent=mmss(sk.value/1000*d)});
+sk.addEventListener('change',()=>{if(idx<0)return;const d=isFinite(A.duration)&&A.duration?A.duration:MPL[idx].d;A.currentTime=sk.value/1000*d});
+function vol(){const v=$('#mpvo').value/100;A.volume=v;if(v>0)A.muted=false;$('#mpmu').innerHTML=svg(A.muted||v===0?I.mute:I.vol);$('#mpmu').setAttribute('aria-label',A.muted||v===0?'Bật tiếng':'Tắt tiếng')}
+$('#mpvo').addEventListener('input',()=>{vol();try{localStorage.setItem(VK,$('#mpvo').value)}catch(e){}});
+$('#mpmu').onclick=()=>{A.muted=!A.muted;vol()};vol();
+$('#mppl').onclick=toggle;$('#mpq').onclick=toggle;$('#mpnx').onclick=()=>next(false);$('#mppv').onclick=prev;
+$('#mpsh').onclick=()=>{shuf=!shuf;$('#mpsh').classList.toggle('on',shuf);$('#mpsh').setAttribute('aria-pressed',shuf)};
+const RL=['Lặp lại: tắt','Lặp lại: cả danh sách','Lặp lại: một bài'];
+$('#mprp').onclick=()=>{rep=(rep+1)%3;const b=$('#mprp');b.dataset.m=rep;b.classList.toggle('on',rep>0);b.setAttribute('aria-label',RL[rep])};
+$('#mprp').classList.add('on');
+$('#mpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===idx){toggle()}else load(i,true)});
+$('#mpt').onclick=()=>{const o=$('#mpb').hidden;$('#mpb').hidden=!o;root.classList.toggle('open',o);$('#mpt').setAttribute('aria-expanded',o);if(o)setTimeout(()=>root.scrollIntoView({behavior:'smooth',block:'nearest'}),30)};
+try{if('mediaSession' in navigator){const ms=navigator.mediaSession;ms.setActionHandler('play',toggle);ms.setActionHandler('pause',toggle);ms.setActionHandler('previoustrack',prev);ms.setActionHandler('nexttrack',()=>next(false))}}catch(e){}
+window.mpPause=()=>{if(!A.paused)A.pause()};
+ui();
+})();
 
 /* ===== HINT: dòng chữ "Bấm vào để xem hướng dẫn" hiện 1 lần; lưu token để reload không hiện lại ===== */
 const HK='thiep_hint_seen_v1',hint=$('#hint');
@@ -1686,10 +1840,10 @@ $('#qd').onclick=()=>{const a=document.createElement('a');a.href=$('#qi').src;a.
 
 /* ===== THIỆP TRONG 24 GIỜ QUA: danh sách dùng chung, cần server.js (không có server thì mục này tự ẩn) ===== */
 let SRV=false,FEED=[],SK=0,pubSig='';
-const api=(m,u,b)=>fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'http'),{status:r.status});return j});
+const api=(m,u,b)=>fetch(u,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'http'),{status:r.status,data:j});return j});
 const ago=t=>{const m=Math.max(0,Math.floor((Date.now()+SK-t)/6e4));return m<1?'vừa xong':m<60?m+' phút trước':Math.floor(m/60)+' giờ trước'};
 const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function cardUrl(c){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('dip',DN[c.o]);if(c.n)u.searchParams.set('ten',c.n);if(c.o=='bday'&&c.d)u.searchParams.set('ns',c.d);if(c.g!='kx')u.searchParams.set('gt',c.g);if(c.r!='bb')u.searchParams.set('qh',c.r);if(c.p)u.searchParams.set('ln',c.p);return u.toString()}
+function cardUrl(c){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('dip',DN[c.o]);if(c.n)u.searchParams.set('ten',c.n);if(c.o=='bday'&&c.d)u.searchParams.set('ns',c.d);if(c.g!='kx')u.searchParams.set('gt',c.g);if(c.r!='bb')u.searchParams.set('qh',c.r);if(c.p)u.searchParams.set('ln',c.p);if(c.q)u.searchParams.set('qn',c.q);if(c.k)u.searchParams.set('kn',c.k);if(c.m)u.searchParams.set('mm',c.m);if(c.v)u.searchParams.set('ls',c.v);return u.toString()}
 function feedRender(){pubUi();$('#rc').style.display=SRV?'':'none';$('#rcn').textContent=FEED.length;
 if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#rcl'))return;
 $('#rcl').innerHTML=FEED.length?FEED.map((x,i)=>`<div class="rr" data-i="${i}"><span><b>${x.l?LOCK:''}${esc(cap(LB[x.o]||'Thiệp'))}${x.l?' · riêng tư':(x.n?' · '+esc(x.n):'')}</b><small>${ago(x.t)}</small></span><button data-a="op">${x.l?'Nhập mật khẩu':'Mở'}</button></div>`).join(''):'<p class="rce">Chưa có thiệp nào trong 24 giờ qua.</p>'}
@@ -1702,23 +1856,50 @@ else if(b.dataset.a==='go')feedOpen(x.id,row.querySelector('input').value,row)})
 $('#rcl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pwr input'))e.target.closest('.pwr').querySelector('button').click()});
 /* ===== ĐĂNG THIỆP: ai cũng đăng được (không cần mở khoá); nút Đăng chỉ hiện sau khi đã tạo thiệp, đăng khi bấm nút ===== */
 const curSig=()=>JSON.stringify(pubBody());
-function pubBody(){const mode=$('#pubm').value,b={o:O.occ,n:$('#nm').value.trim().slice(0,24),d:O.occ=='bday'?$('#bd').value:'',g:O.g,r:$('#rl').value,p:$('#pm').value.trim().slice(0,100)};if(mode==='pw')b.pw=$('#pubpw').value;return b}
+function pubBody(){const mode=$('#pubm').value,b={o:O.occ,n:$('#nm').value.trim().slice(0,24),d:O.occ=='bday'?$('#bd').value:'',g:O.g,r:$('#rl').value,p:$('#pm').value.trim().slice(0,100),q:memD(),k:memT(),m:memM(),v:memV()};if(mode==='pw')b.pw=$('#pubpw').value;return b}
 function pubUi(){const on=SRV&&CREATED,b=$('#pubgo'),no=$('#pubm').value==='no';$('#pubfld').style.display=on?'':'none';$('#pubq').style.display=on&&!RX?'':'none';if(!on)return;
 const done=curSig()===pubSig;b.disabled=done||no;b.textContent=no?'Không đăng thiệp này':done?'Đã đăng ✓':'Đăng thiệp'}
 function markCreated(){if(LOCKED&&LINKED)return;CREATED=true;pubUi()}
 function resetCreated(){CREATED=false;pubUi()}
 $('#pubgo').onclick=()=>publish();
 $('#pubq').onclick=()=>{const m=$('#pubm').value;if(m==='no'){toast('Bạn đang chọn “Không đăng”. Về trang chủ để đổi nếu muốn đăng');return}if(m==='pw'&&$('#pubpw').value.length<4){goHome();toast('Nhập mật khẩu xem thiệp rồi bấm Đăng thiệp');$('#pubpw').focus();return}publish()};
-['#nm','#bd','#rl','#pm'].forEach(q=>['input','change'].forEach(ev=>$(q).addEventListener(ev,resetCreated)));
+['#nm','#bd','#rl','#pm','#mdt','#mtx','#mls','#mmv'].forEach(q=>['input','change'].forEach(ev=>$(q).addEventListener(ev,resetCreated)));
 document.querySelectorAll('.gd,.oc').forEach(b=>b.addEventListener('click',resetCreated));
 $('#pubpw').addEventListener('input',pubUi);
 $('#pubm').onchange=()=>{$('#pubpw').style.display=$('#pubm').value==='pw'?'':'none';pubUi()};
-let pubBusy=false;
-async function publish(quiet){if(!SRV||!CREATED||pubBusy)return;const mode=$('#pubm').value;if(mode==='no')return;const pw=mode==='pw'?$('#pubpw').value:'';
-if(mode==='pw'&&(pw.length<4||pw.length>32)){toast('Mật khẩu xem thiệp cần 4–32 ký tự, thiệp chưa được đăng');return}
-const b={o:O.occ,n:$('#nm').value.trim().slice(0,24),d:O.occ=='bday'?$('#bd').value:'',g:O.g,r:$('#rl').value,p:$('#pm').value.trim().slice(0,100)};if(mode==='pw')b.pw=pw;
-const sig=JSON.stringify(b);if(sig===pubSig){toast('Thiệp này đã được đăng rồi');return}
-pubBusy=true;try{const j=await api('POST','/api/cards',b);pubSig=sig;pubBusy=false;pubUi();if(quiet!==true)toast(j.dup?'Thiệp giống hệt đã có trong danh sách rồi':mode==='pw'?'Đã đăng thiệp có mật khẩu':'Đã đăng vào Thiệp trong 24 giờ qua');feedLoad()}catch(e){pubBusy=false;toast(e.status===429?'Bạn đăng nhanh quá, thử lại sau':'Chưa đăng được thiệp')}}
+let pubBusy=false,pubLeft=null,pubFull={};
+const waitTxt=ms=>{const m=Math.max(1,Math.ceil((+ms||0)/6e4));return m<60?m+' phút':Math.floor(m/60)+' giờ'+(m%60?' '+m%60+' phút':'')},fullTxt=()=>'Bạn đã đăng đủ '+(pubFull.limit||4)+' thiệp trong 24 giờ qua, thử lại sau '+waitTxt(pubFull.retry);
+async function publish(quiet,ov){if(!SRV||!CREATED||pubBusy)return'skip';const mode=ov?ov.mode:$('#pubm').value;if(mode==='no')return'skip';const pw=mode==='pw'?(ov?ov.pw:$('#pubpw').value):'';
+if(mode==='pw'&&(pw.length<4||pw.length>32)){if(!ov)toast('Mật khẩu xem thiệp cần 4–32 ký tự, thiệp chưa được đăng');return'pw'}
+const b={o:O.occ,n:$('#nm').value.trim().slice(0,24),d:O.occ=='bday'?$('#bd').value:'',g:O.g,r:$('#rl').value,p:$('#pm').value.trim().slice(0,100),q:memD(),k:memT(),m:memM(),v:memV()};if(mode==='pw')b.pw=pw;
+const sig=JSON.stringify(b);if(sig===pubSig){if(!ov)toast('Thiệp này đã được đăng rồi');return'same'}
+pubBusy=true;try{const j=await api('POST','/api/cards',b);pubSig=sig;pqDone=baseSig();pubLeft=typeof j.left==='number'?j.left:null;pubBusy=false;pubUi();if(quiet!==true&&!ov)toast((mode==='pw'?'Đã đăng thiệp có mật khẩu':'Đã đăng vào Thiệp trong 24 giờ qua')+(pubLeft!=null?' · còn '+pubLeft+' lượt':''));feedLoad();return'ok'}
+catch(e){pubBusy=false;if(e.message==='daily'){pubFull=e.data||{};pqDone=baseSig();if(!ov)toast(fullTxt());return'daily'}if(!ov)toast(e.status===429?'Bạn đăng nhanh quá, thử lại sau':'Chưa đăng được thiệp');return e.status===429?'rate':'fail'}}
+
+/* ===== HỎI ĐĂNG THIỆP: sau khi gõ xong lời chúc cuối, hỏi "Bạn có muốn đăng thiệp này trong vòng 24 giờ không?" =====
+   Chỉ hiện cho người tạo thiệp (không hiện cho người mở bằng link), khi web chạy cùng máy chủ, và không hiện trong chế độ quay màn hình.
+   Ai cũng đăng được; thiệp giống nhau hoặc trùng tên vẫn đăng được. Không hỏi lại với cùng một thiệp đã đăng hoặc đã từ chối. */
+const PQ=$('#pq');let pqSt='off',pqDone='',pqT=0;
+const baseSig=()=>JSON.stringify({o:O.occ,n:$('#nm').value.trim().slice(0,24),d:O.occ=='bday'?$('#bd').value:'',g:O.g,r:$('#rl').value,p:$('#pm').value.trim().slice(0,100),q:memD(),k:memT(),m:memM(),v:memV()});
+function pqSet(st,title,err){pqSt=st;PQ.dataset.st=st;$('#pqt').textContent=title||'Bạn có muốn đăng thiệp này trong vòng 24 giờ không?';$('#pqe').textContent=err||'';PQ.classList.remove('wait')}
+function pqReset(st){clearTimeout(pqT);pqSt=st||'idle';PQ.classList.remove('show','wait');PQ.dataset.st='ask';$('#pqin').value='';$('#pqe').textContent='';pqEye(false)}
+function pqEye(on){$('#pqin').type=on?'text':'password';$('#pqeye').textContent=on?'Ẩn':'Hiện';$('#pqeye').setAttribute('aria-pressed',on)}
+function pqClose(st){clearTimeout(pqT);pqSt=st||'off';PQ.classList.remove('show','wait')}
+function pqCheck(){if(!(SRV&&CREATED&&!RX)||pqDone===baseSig()){pqSt='off';return}pqSet('ask');PQ.classList.add('show')}
+async function pqPost(mode,pw){if(PQ.classList.contains('wait'))return;PQ.classList.add('wait');$('#pqe').textContent='Đang đăng thiệp…';
+const r=await publish(true,{mode,pw});PQ.classList.remove('wait');
+if(r==='ok'||r==='same'){pqDone=baseSig();pqSet('ok',mode==='pw'?'Đã đăng thiệp có mật khẩu ✓':'Đã đăng thiệp ✓');if(r==='ok'&&pubLeft!=null)$('#pqe').textContent=pubLeft>0?'Bạn còn '+pubLeft+' lượt đăng trong 24 giờ tới':'Bạn đã dùng hết lượt đăng trong 24 giờ tới';pqT=setTimeout(()=>pqClose('off'),3200)}
+else if(r==='daily'){pqSet('full','Bạn đã đăng đủ '+(pubFull.limit||4)+' thiệp trong 24 giờ qua');$('#pqe').textContent='Thử lại sau '+waitTxt(pubFull.retry);pqT=setTimeout(()=>pqClose('off'),4800)}
+else if(r==='pw'){pqSet('pw','Đặt mật khẩu để xem thiệp','Mật khẩu cần 4–32 ký tự');$('#pqin').focus()}
+else{pqSet(mode==='pw'?'pw':'ask',mode==='pw'?'Đặt mật khẩu để xem thiệp':'',r==='rate'?'Bạn đăng nhanh quá, thử lại sau nhé':r==='skip'?'Không đăng được thiệp này':'Chưa đăng được, bấm thử lại nhé')}}
+$('#pqpub').onclick=()=>pqPost('pub');
+$('#pqpw').onclick=()=>{pqSet('pw','Đặt mật khẩu để xem thiệp');setTimeout(()=>$('#pqin').focus(),50)};
+$('#pqno').onclick=()=>{pqDone=baseSig();pqClose('off');toast('Đã không đăng thiệp này')};
+$('#pqbk').onclick=()=>{pqSet('ask');$('#pqin').blur()};
+$('#pqok').onclick=()=>{const v=$('#pqin').value;if(v.length<4||v.length>32){$('#pqe').textContent='Mật khẩu cần 4–32 ký tự';$('#pqin').focus();return}pqPost('pw',v)};
+$('#pqin').onkeydown=e=>{if(e.key==='Enter')$('#pqok').click();else if(e.key==='Escape')$('#pqbk').click()};
+$('#pqeye').onclick=()=>pqEye($('#pqin').type==='password');
+PQ.addEventListener('click',e=>{if(e.target===PQ&&pqSt==='pw')$('#pqbk').click()});
 $('#rc').addEventListener('toggle',()=>{if($('#rc').open)feedLoad()});
 setInterval(()=>{if(SRV)feedLoad()},60000);READY=true;feedLoad();
 </script>
